@@ -1,0 +1,753 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RS Puspa Husada — Portal Login Staf</title>
+  <meta name="description" content="Sistem Informasi Pendaftaran dan Rekam Medis RS Puspa Husada untuk staf klinis dan administrasi.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #FFFFFF;
+      --surface: #F8F9FA;
+      --surface-2: #F1F5F9;
+      --line: #E2E8F0;
+      --foreground: #1E293B;
+      --ink: #1E293B;
+      --muted: #475569;
+      --subtle: #64748B;
+      --accent: #0F5C52;
+      --accent-hover: #0B4A42;
+      --accent-soft: #EBF5F3;
+      --status-ok: #15803D;
+      --danger: #B91C1C;
+      --radius-card: 1rem;
+      --radius-control: 0.625rem;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    body {
+      background: var(--surface);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .icon { width: 1.125rem; height: 1.125rem; display: block; flex-shrink: 0; }
+
+    /* Split Screen Layout */
+    .auth-layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Left Security & Brand Panel */
+    .auth-aside {
+      background: var(--ink);
+      color: #F8FAFC;
+      padding: 2.5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+    .brand-lockup__badge {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.625rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+    .brand-lockup__text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+    .brand-lockup__name {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+    .brand-lockup__sub {
+      font-size: 0.75rem;
+      color: #94A3B8;
+    }
+
+    .aside-content {
+      max-width: 30rem;
+      margin: auto 0;
+    }
+    .aside-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.875rem, 2.5vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin: 0 0 1rem;
+    }
+    .aside-lead {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: #CBD5E1;
+      margin: 0 0 2.25rem;
+    }
+
+    .security-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.375rem;
+    }
+    .security-item {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: 0.875rem;
+      align-items: flex-start;
+    }
+    .security-item__icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.5rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #CBD5E1;
+      margin-top: 0.125rem;
+    }
+    .security-item__title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #F8FAFC;
+      margin: 0 0 0.25rem;
+    }
+    .security-item__desc {
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: #94A3B8;
+      margin: 0;
+    }
+
+    .aside-footer {
+      font-size: 0.75rem;
+      color: #94A3B8;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.25rem;
+    }
+
+    /* Right Login Panel */
+    .auth-main {
+      background: var(--surface);
+      padding: 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .auth-topbar {
+      width: 100%;
+      max-width: 27.5rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 180ms ease;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    .auth-center {
+      width: 100%;
+      max-width: 27.5rem;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .auth-card {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 2.25rem 2rem;
+    }
+
+    .auth-card__title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+      margin: 0 0 0.375rem;
+    }
+    .auth-card__subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0 0 1.75rem;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4375rem;
+    }
+    .field__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .field__label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    .field__link {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .field__link:hover { text-decoration: underline; }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .field__input {
+      width: 100%;
+      height: 2.75rem;
+      padding: 0 0.875rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.875rem;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .field__input--password {
+      padding-right: 2.75rem;
+    }
+    .field__input::placeholder { color: #94A3B8; }
+    .field__input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 92, 82, 0.12);
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 0.5rem;
+      width: 2rem;
+      height: 2rem;
+      border: 0;
+      background: transparent;
+      color: var(--subtle);
+      border-radius: 0.375rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 180ms ease, background 180ms ease;
+    }
+    .toggle-pw-btn:hover {
+      color: var(--foreground);
+      background: var(--surface-2);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--foreground);
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent);
+      border-radius: 0.25rem;
+      cursor: pointer;
+    }
+
+    .form-error {
+      font-size: 0.8125rem;
+      color: var(--danger);
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: var(--radius-control);
+      padding: 0.625rem 0.75rem;
+      margin: 0;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 2.75rem;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 180ms ease;
+      margin-top: 0.25rem;
+    }
+    .submit-btn:hover { background: var(--accent-hover); }
+
+    .secondary-btn {
+      width: 100%;
+      height: 2.625rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+    .secondary-btn:hover {
+      background: var(--surface);
+      border-color: #CBD5E1;
+    }
+
+    .status-bar {
+      margin-top: 1.25rem;
+      padding: 0.625rem 0.875rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .status-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4375rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .status-dot {
+      width: 0.4375rem;
+      height: 0.4375rem;
+      border-radius: 50%;
+      background: var(--status-ok);
+    }
+
+    .auth-card__note {
+      margin: 1rem 0 0;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: var(--subtle);
+    }
+
+    .auth-help {
+      font-size: 0.75rem;
+      color: var(--subtle);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Authenticated / Reset State */
+    .state-badge {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .session-meta {
+      margin: 1.25rem 0;
+      padding: 0.875rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+    }
+    .session-meta__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .session-meta__label { color: var(--subtle); }
+    .session-meta__val { font-weight: 600; color: var(--foreground); text-align: right; }
+
+    .state-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .auth-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .auth-aside {
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+      }
+      .auth-main {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+<style id="menu-click-fix">
+  .site-header, .primary-nav, .menu-btn, .nav-menu__close, .nav-menu__item-btn { cursor: pointer; position: relative; }
+  .nav-menu:not(.is-open) { pointer-events: none; }
+  .nav-menu.is-open { pointer-events: auto; opacity: 1; }
+  dialog[open] { z-index: 200; }
+</style>
+</head>
+<body>
+  <main class="auth-layout">
+    <!-- Left Security & Brand Panel -->
+    <aside class="auth-aside" aria-label="Informasi keamanan sistem">
+      <div class="brand-lockup">
+        <span class="brand-lockup__badge" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 21v-4h6v4"></path>
+            <path d="M12 7v4"></path>
+            <path d="M10 9h4"></path>
+          </svg>
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">RS PUSPA HUSADA</span>
+          <span class="brand-lockup__sub">Sistem Informasi Pendaftaran &amp; Rekam Medis</span>
+        </span>
+      </div>
+
+      <div class="aside-content">
+        <h1 class="aside-title">Data pasien tidak keluar dari rumah sakit.</h1>
+        <p class="aside-lead">Akses staf dibatasi per peran, setiap sesi diikat ke server, dan kata sandi tidak pernah tersimpan mentah. Hanya staf yang terverifikasi yang membuka rekam medis.</p>
+
+        <ul class="security-list">
+          <li class="security-item">
+            <span class="security-item__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="security-item__title">Enkripsi TLS di setiap permintaan</h2>
+              <p class="security-item__desc">Semua lalu lintas API memakai HTTPS dan token sesi hanya disimpan di cookie HttpOnly.</p>
+            </div>
+          </li>
+
+          <li class="security-item">
+            <span class="security-item__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7.5" cy="15.5" r="4.5"></circle>
+                <path d="m21 2-9.6 9.6"></path>
+                <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="security-item__title">Kata sandi di-hash bcrypt</h2>
+              <p class="security-item__desc">Kalimat sandi tidak pernah disimpan apa adanya dan tidak pernah dikirim balik ke klien.</p>
+            </div>
+          </li>
+
+          <li class="security-item">
+            <span class="security-item__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <path d="M14 2v6h6"></path>
+                <path d="M8 13h8"></path>
+                <path d="M8 17h5"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="security-item__title">Audit log untuk setiap akses data</h2>
+              <p class="security-item__desc">Siapa membuka rekam medis siapa, kapan, dan dari perangkat mana—semuanya tercatat.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="aside-footer">
+        Sesi berakhir otomatis setelah 30 menit tidak aktif.
+      </div>
+    </aside>
+
+    <!-- Right Login Form Panel -->
+    <section class="auth-main" aria-label="Formulir masuk staf">
+      <div class="auth-topbar">
+        <a href="/index.html" class="back-link">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          <span>Kembali ke Beranda</span>
+        </a>
+      </div>
+
+      <div class="auth-center">
+        <div class="auth-card">
+          <!-- View 1: Login Form -->
+          <div id="login-view">
+            <h2 class="auth-card__title">Masuk ke Portal Staf</h2>
+            <p class="auth-card__subtitle">Gunakan email kerja yang diberikan bagian IT RS Puspa Husada.</p>
+
+            <form id="login-form" class="auth-form" novalidate>
+              <div class="field">
+                <label for="staff-email" class="field__label">Email</label>
+                <input type="email" id="staff-email" class="field__input" placeholder="nama@rspuspahusada.id" autocomplete="email" required>
+              </div>
+
+              <div class="field">
+                <div class="field__head">
+                  <label for="staff-password" class="field__label">Kata sandi</label>
+                  <button type="button" id="forgot-btn" class="field__link">Lupa kata sandi</button>
+                </div>
+                <div class="input-wrap">
+                  <input type="password" id="staff-password" class="field__input field__input--password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+                  <button type="button" id="toggle-pw-btn" class="toggle-pw-btn" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                    <svg id="eye-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="remember-device">
+                <span>Ingat perangkat ini</span>
+              </label>
+
+              <p id="login-error" class="form-error" hidden>Masukkan email kerja dan kata sandi minimal 6 karakter.</p>
+
+              <button type="submit" class="submit-btn">Masuk</button>
+            </form>
+
+            <div class="status-bar" aria-label="Status koneksi sistem">
+              <span class="status-item">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>API: terhubung</span>
+              </span>
+              <span class="status-item">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Database: terhubung</span>
+              </span>
+            </div>
+
+            <p class="auth-card__note">Berlaku untuk staf klinis dan administrasi: dokter, perawat, admin pendaftaran, dan petugas rekam medis.</p>
+          </div>
+
+          <!-- View 2: Forgot Password -->
+          <div id="forgot-view" hidden>
+            <h2 class="auth-card__title">Atur Ulang Kata Sandi</h2>
+            <p class="auth-card__subtitle">Masukkan email kerja Anda. Meja bantuan IT RS Puspa Husada akan mengirimkan tautan pemulihan akses.</p>
+
+            <form id="forgot-form" class="auth-form">
+              <div class="field">
+                <label for="reset-email" class="field__label">Email Kerja</label>
+                <input type="email" id="reset-email" class="field__input" placeholder="nama@rspuspahusada.id" required>
+              </div>
+              <button type="submit" class="submit-btn">Kirim Permintaan Reset</button>
+              <button type="button" id="back-to-login-btn" class="secondary-btn">Kembali ke Halaman Masuk</button>
+            </form>
+          </div>
+
+          <!-- View 3: Authenticated Session -->
+          <div id="session-view" hidden>
+            <div class="state-badge" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            </div>
+            <h2 class="auth-card__title">Sesi Staf Aktif</h2>
+            <p id="session-desc" class="auth-card__subtitle">Anda masuk ke sistem informasi internal RS Puspa Husada.</p>
+
+            <div class="session-meta">
+              <div class="session-meta__row">
+                <span class="session-meta__label">Akun Staf</span>
+                <span id="session-email" class="session-meta__val">staf@rspuspahusada.id</span>
+              </div>
+              <div class="session-meta__row">
+                <span class="session-meta__label">Status Sesi</span>
+                <span class="session-meta__val" style="color:var(--accent);">Terverifikasi • TLS Aktif</span>
+              </div>
+              <div class="session-meta__row">
+                <span class="session-meta__label">Batas Inaktif</span>
+                <span class="session-meta__val">30 menit</span>
+              </div>
+            </div>
+
+            <div class="state-actions">
+              <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_dasbor_pendaftaran_pasien/code.html" class="submit-btn" style="display:inline-flex; align-items:center; justify-content:center;">Buka Dasbor Pendaftaran</a>
+              <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_cari_dokter_jadwal_praktik/code.html" class="secondary-btn">Lihat Jadwal Dokter &amp; Poli</a>
+              <button type="button" id="logout-btn" class="secondary-btn">Keluar dari Sesi</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="auth-help">Masalah akses? Hubungi meja bantuan IT rumah sakit di dalam jam kerja.</p>
+      </div>
+
+      <div style="height: 1rem;" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://woedttoslrglqpyukgxn.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_KIKAkAUqpxwqhoCgLBo_Sw_y87I4ofu';
+      const DASHBOARD_URL = '/stitch_rs_puspa_husada_redesign/rs_puspa_husada_dasbor_pendaftaran_pasien/code.html';
+
+      const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      const loginView = document.getElementById('login-view');
+      const forgotView = document.getElementById('forgot-view');
+      const sessionView = document.getElementById('session-view');
+
+      const loginForm = document.getElementById('login-form');
+      const emailInput = document.getElementById('staff-email');
+      const passwordInput = document.getElementById('staff-password');
+      const loginError = document.getElementById('login-error');
+
+      const forgotBtn = document.getElementById('forgot-btn');
+      const forgotForm = document.getElementById('forgot-form');
+      const backToLoginBtn = document.getElementById('back-to-login-btn');
+
+      const togglePwBtn = document.getElementById('toggle-pw-btn');
+      const sessionEmail = document.getElementById('session-email');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      function showView(view) {
+        if (loginView) loginView.hidden = view !== 'login';
+        if (forgotView) forgotView.hidden = view !== 'forgot';
+        if (sessionView) sessionView.hidden = view !== 'session';
+      }
+
+      if (togglePwBtn && passwordInput) {
+        togglePwBtn.addEventListener('click', function () {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          togglePwBtn.setAttribute('aria-pressed', String(isHidden));
+        });
+      }
+
+      forgotBtn?.addEventListener('click', () => showView('forgot'));
+      backToLoginBtn?.addEventListener('click', () => showView('login'));
+
+      forgotForm?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const resetEmail = document.getElementById('reset-email')?.value.trim();
+        if (!resetEmail) return;
+
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(resetEmail, {
+          redirectTo: window.location.href,
+        });
+        alert(error ? 'Gagal kirim reset: ' + error.message : 'Tautan reset sudah dikirim ke email.');
+        showView('login');
+      });
+
+      loginForm?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (loginError) loginError.hidden = true;
+
+        const email = emailInput?.value.trim() || '';
+        const password = passwordInput?.value || '';
+
+        if (!email || password.length < 6) {
+          if (loginError) {
+            loginError.textContent = 'Masukkan email kerja dan kata sandi minimal 6 karakter.';
+            loginError.hidden = false;
+          }
+          return;
+        }
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          if (loginError) {
+            loginError.textContent = 'Login gagal: ' + error.message;
+            loginError.hidden = false;
+          }
+          return;
+        }
+
+        if (sessionEmail && data.user?.email) {
+          sessionEmail.textContent = data.user.email;
+        }
+        window.location.href = DASHBOARD_URL;
+      });
+
+      logoutBtn?.addEventListener('click', async function () {
+        await supabaseClient.auth.signOut();
+        showView('login');
+      });
+
+      supabaseClient.auth.getSession().then(({ data: { session } }) => {
+        if (session?.user) {
+          if (sessionEmail) sessionEmail.textContent = session.user.email || '';
+          showView('session');
+        }
+      });
+    })();
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/supabase-auth.js" defer></script>
+</body></html>

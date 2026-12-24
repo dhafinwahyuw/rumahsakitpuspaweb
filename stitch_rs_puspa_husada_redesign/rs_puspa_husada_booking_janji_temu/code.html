@@ -1,0 +1,1009 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RS Puspa Husada — Booking Janji Temu</title>
+  <meta name="description" content="Buat janji temu konsultasi dokter spesialis ibu, anak, dan keluarga di RS Puspa Husada secara mudah dan terstruktur.">
+  <meta name="theme-color" content="#0F5C52">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="18faa7368c1b421b===
+    :root {
+      --background: #FFFFFF;
+      --foreground: #1E293B;
+      --ink: #1E293B;
+      --muted: #475569;
+      --subtle: #64748B;
+      --line: #E2E8F0;
+      --surface: #F8F9FA;
+      --surface-2: #F1F5F9;
+      --accent: #0F5C52;
+      --radius-pill: 9999px;
+      --radius-card: 2rem;
+      --radius-card-sm: 1.25rem;
+      --radius-control: 0.875rem;
+      --text-watermark: 8.5rem;
+      --container-shell: 88rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    @media (max-width: 640px) { html { font-size: 4.444444vw; } }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: &#39;Inter&#39;, &#39;Plus Jakarta Sans&#39;, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .brand-btn__inner {
+      font-family: &#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    ul { list-style: none; }
+    svg.icon { width: 1em; height: 1em; display: block; flex-shrink: 0; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .shell { max-width: var(--container-shell); margin-inline: auto; width: 100%; }
+    .skip-link { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link:focus { position: fixed; left: 1rem; top: 1rem; z-index: 60; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; border-radius: var(--radius-control); background: var(--ink); padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 500; color: #FFFFFF; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+    .eyebrow::before { content: &#34;&#34;; width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); background: var(--accent); flex-shrink: 0; }
+
+    .pill-btn { display: inline-block; min-height: 2.75rem; }
+    .pill-btn__inner { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 500; padding: 0.875rem 1.75rem; transition: background-color 0.2s ease, border-color 0.2s ease; }
+    .pill-btn__inner--arrow { padding: 0.375rem 0.375rem 0.375rem 1.5rem; }
+    .pill-btn--dark .pill-btn__inner { background: var(--accent); color: #FFFFFF; }
+    .pill-btn--dark:hover .pill-btn__inner { background: #0B4A42; }
+    .pill-btn--light .pill-btn__inner { background: var(--surface); color: var(--foreground); }
+    .pill-btn--light:hover .pill-btn__inner { background: var(--surface-2); }
+    .pill-btn--outline .pill-btn__inner { border: 1px solid var(--line); background: #FFFFFF; color: var(--foreground); }
+    .pill-btn--outline:hover .pill-btn__inner { background: var(--surface); }
+    .pill-btn__badge { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: var(--radius-pill); font-size: 1rem; flex-shrink: 0; }
+    .pill-btn--dark .pill-btn__badge { background: #FFFFFF; color: var(--accent); }
+    .pill-btn--light .pill-btn__badge { background: var(--ink); color: #FFFFFF; }
+
+    /* Header (Shell Parity) */
+    .site-header { position: relative; border-bottom: 1px solid var(--line); background: var(--background); z-index: 50; }
+    .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem; }
+    .brand-btn { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .brand-btn__inner { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; color: var(--foreground); }
+    .brand-btn__mark { font-size: 1.25rem; color: var(--accent); }
+
+    .primary-nav { display: none; }
+    .primary-nav__list { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; font-weight: 500; color: var(--foreground); }
+    .primary-nav__btn { display: inline-flex; align-items: center; padding-block: 0.375rem; }
+    .primary-nav__label { display: inline-flex; align-items: center; gap: 0.25rem; opacity: 0.85; transition: opacity 0.2s ease; }
+    .primary-nav__btn:hover .primary-nav__label, .primary-nav__btn[aria-current=&#34;page&#34;] .primary-nav__label { opacity: 1; color: var(--accent); font-weight: 600; }
+    .primary-nav__caret { font-size: 0.75rem; opacity: 0.6; }
+
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .clock-chip { display: none; align-items: center; gap: 0.75rem; border: 1px solid var(--line); background: #FFFFFF; border-radius: var(--radius-control); padding: 0.5rem 0.75rem; font-size: 0.75rem; color: var(--muted); }
+    .clock-chip__label { color: var(--subtle); }
+    .clock-chip__time { min-width: 3.5rem; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--foreground); }
+    .clock-chip__dot { color: var(--line); }
+    .clock-chip__date { font-weight: 500; }
+
+    .menu-btn { border: 1px solid var(--line); background: #FFFFFF; border-radius: var(--radius-control); transition: background-color 0.2s ease; }
+    .menu-btn:hover { background: var(--surface); }
+    .menu-btn__inner { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--foreground); }
+    .menu-btn__inner .icon { font-size: 0.875rem; }
+    .menu-btn__text { display: none; }
+    @media (min-width: 640px) { .site-header__inner { padding: 1.5rem 2rem; } .menu-btn__text { display: inline; } }
+    @media (min-width: 768px) { .clock-chip { display: flex; } }
+    @media (min-width: 1024px) { .primary-nav { display: flex; } }
+
+    /* Page Header */
+    main { flex: 1; }
+    .booking-hero { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .booking-hero__inner { padding: 3.5rem 1.25rem 3rem; display: flex; flex-direction: column; gap: 1rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--accent); width: fit-content; margin-bottom: 0.5rem; }
+    .back-link:hover { text-decoration: underline; }
+    .booking-hero__title { font-size: 2.25rem; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; color: var(--foreground); }
+    .booking-hero__subtitle { font-size: 1rem; color: var(--muted); max-width: 40rem; }
+    @media (min-width: 640px) {
+      .booking-hero__inner { padding: 4rem 2rem 3.5rem; }
+      .booking-hero__title { font-size: 3rem; }
+    }
+
+    /* Booking Grid */
+    .booking-section { background: var(--background); }
+    .booking-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.25rem 6rem; align-items: start; }
+    @media (min-width: 640px) { .booking-grid { padding-inline: 2rem; } }
+    @media (min-width: 1024px) { .booking-grid { grid-template-columns: 1.45fr 1fr; gap: 3rem; padding: 4rem 2rem 7rem; } }
+
+    .booking-form-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card-sm);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    @media (min-width: 640px) { .booking-form-card { padding: 2.25rem; } }
+
+    .form-section { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+    .form-section:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .form-section__title { font-size: 1.125rem; font-weight: 600; color: var(--foreground); }
+
+    .fields-row { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .fields-row { grid-template-columns: repeat(2, 1fr); } }
+
+    .field { display: flex; flex-direction: column; gap: 0.45rem; }
+    .field__label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    .field__control {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-control);
+      padding: 0.75rem 1rem;
+      font-size: 0.9375rem;
+      min-height: 2.875rem;
+      color: var(--foreground);
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .field__control:focus { border-color: var(--accent); background: #FFFFFF; }
+    textarea.field__control { resize: vertical; min-height: 5.5rem; }
+
+    .slot-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .slot-chip {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--foreground);
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.1rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .slot-chip:hover { background: var(--surface); }
+    .slot-chip.is-selected { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.5rem; }
+    .form-note { font-size: 0.8125rem; color: var(--subtle); }
+
+    /* Confirmation Panel */
+    .confirmation-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card-sm);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .confirmation-badge {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+    .confirmation-title { font-size: 1.5rem; font-weight: 600; color: var(--foreground); }
+    .confirmation-desc { font-size: 0.9375rem; color: var(--muted); max-width: 38ch; }
+
+    /* Summary Sidebar */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card-sm);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .summary-card__title { font-size: 1.125rem; font-weight: 600; color: var(--foreground); }
+    .summary-list { display: flex; flex-direction: column; gap: 1rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 1.25rem; }
+    .summary-row { display: flex; flex-direction: column; gap: 0.2rem; }
+    .summary-row__label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); }
+    .summary-row__value { font-size: 0.9375rem; font-weight: 500; color: var(--foreground); font-variant-numeric: tabular-nums; }
+    .summary-notice { font-size: 0.8125rem; color: var(--muted); line-height: 1.55; }
+    .summary-emergency {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .summary-emergency__label { font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .summary-emergency__tel { font-size: 0.9375rem; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
+
+    /* Footer (Shell Parity) */
+    .site-footer { position: relative; overflow: hidden; border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--ink); color: #FFFFFF; }
+    .site-footer__inner { position: relative; z-index: 10; padding: 5rem 1.25rem 2.5rem; }
+    .site-footer__cta-row { display: flex; flex-direction: column; gap: 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 4rem; }
+    .site-footer__cta-title { max-width: 17ch; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    .site-footer__cols { display: grid; grid-template-columns: 1fr; gap: 3rem; padding-block: 4rem; }
+    .site-footer__brand { display: inline-flex; align-items: center; gap: 0.5rem; font-family: &#39;Plus Jakarta Sans&#39;, sans-serif; font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem; }
+    .site-footer__brand .icon { font-size: 1.25rem; color: #FFFFFF; }
+    .site-footer__tagline { max-width: 20rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); }
+    .site-footer__col-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.55); margin-bottom: 1.25rem; }
+    .site-footer__links { display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; }
+    .animated-link { display: inline-flex; }
+    .animated-link__inner { display: inline-block; color: rgba(255, 255, 255, 0.82); transition: color 0.2s ease; }
+    .animated-link:hover .animated-link__inner { color: #FFFFFF; }
+    .site-footer__legal { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 2rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65); }
+    .site-footer__legal-links { display: flex; gap: 1.5rem; }
+    .site-footer__watermark { position: absolute; inset-inline: 0; bottom: -1rem; z-index: 0; text-align: center; pointer-events: none; user-select: none; font-family: &#39;Plus Jakarta Sans&#39;, sans-serif; font-weight: 700; line-height: 1; font-size: var(--text-watermark); color: rgba(255, 255, 255, 0.04); letter-spacing: -0.04em; }
+    @media (min-width: 640px) { .site-footer__inner { padding-inline: 2rem; } .site-footer__cta-title { font-size: 3rem; } .site-footer__legal { flex-direction: row; } }
+    @media (min-width: 768px) { .site-footer__cta-title { font-size: 3.75rem; } .site-footer__cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .site-footer__inner { padding-top: 6rem; } .site-footer__cta-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } .site-footer__cols { grid-template-columns: repeat(4, 1fr); } }
+
+    /* Smooth Motion &amp; Interactive Micro-animations */
+    html { scroll-behavior: smooth; }
+    .pill-btn__inner { transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pill-btn:hover .pill-btn__inner { transform: translateY(-2px); }
+    .pill-btn:active .pill-btn__inner { transform: translateY(0) scale(0.98); }
+    .pill-btn__arrow { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pill-btn:hover .pill-btn__arrow { transform: translateX(3px); }
+    .menu-btn, .slot-chip, .back-link {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .menu-btn:hover, .slot-chip:hover { transform: translateY(-1px); }
+    .menu-btn:active, .slot-chip:active { transform: scale(0.96); }
+    .back-link:hover { transform: translateX(-3px); }
+    .animated-link__inner { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease; }
+    .animated-link:hover .animated-link__inner { transform: translateX(4px); }
+
+    /* Navigation Drawer */
+    .nav-menu { position: fixed; inset: 0; z-index: 115; display: flex; flex-direction: column; background: var(--ink); color: #FFFFFF; opacity: 0; transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-menu[hidden] { display: none !important; }
+    .nav-menu.is-open { opacity: 1; }
+    .nav-menu__top { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; }
+    .nav-menu__brand { display: flex; align-items: center; gap: 0.5rem; font-family: &#39;Plus Jakarta Sans&#39;, sans-serif; font-size: 1.125rem; font-weight: 600; }
+    .nav-menu__close { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius-control); padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.85); transition: border-color 0.2s ease, background-color 0.2s ease; }
+    .nav-menu__close:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+    .nav-menu__center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-inline: 2rem; max-width: var(--container-shell); margin-inline: auto; width: 100%; }
+    .nav-menu__list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .nav-menu__item-btn { width: 100%; display: flex; align-items: baseline; gap: 1.25rem; padding-block: 0.45rem; text-align: left; font-family: &#39;Plus Jakarta Sans&#39;, sans-serif; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.75); transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-menu__item-btn:hover { color: #FFFFFF; transform: translateX(6px); }
+    .nav-menu__item-num { font-size: 0.875rem; font-weight: 500; color: rgba(255, 255, 255, 0.45); font-variant-numeric: tabular-nums; }
+    .nav-menu__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 1.5rem 2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.65); }
+    @media (min-width: 640px) { .nav-menu__item-btn { font-size: 3rem; } }
+  ">
+    :root {
+      --background: #FFFFFF;
+      --foreground: #1E293B;
+      --ink: #1E293B;
+      --muted: #475569;
+      --subtle: #64748B;
+      --line: #E2E8F0;
+      --surface: #F8F9FA;
+      --surface-2: #F1F5F9;
+      --accent: #0F5C52;
+      --radius-pill: 9999px;
+      --radius-card: 2rem;
+      --radius-card-sm: 1.25rem;
+      --radius-control: 0.875rem;
+      --text-watermark: 8.5rem;
+      --container-shell: 88rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    @media (max-width: 640px) { html { font-size: 4.444444vw; } }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.55;
+      min-height: 1024px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .brand-btn__inner {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    ul { list-style: none; }
+    svg.icon { width: 1em; height: 1em; display: block; flex-shrink: 0; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .shell { max-width: var(--container-shell); margin-inline: auto; width: 100%; }
+    .skip-link { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link:focus { position: fixed; left: 1rem; top: 1rem; z-index: 60; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; border-radius: var(--radius-control); background: var(--ink); padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 500; color: #FFFFFF; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+    .eyebrow::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: var(--radius-pill); background: var(--accent); flex-shrink: 0; }
+
+    .pill-btn { display: inline-block; min-height: 2.75rem; }
+    .pill-btn__inner { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; border-radius: var(--radius-pill); font-size: 0.875rem; font-weight: 500; padding: 0.875rem 1.75rem; transition: background-color 0.2s ease, border-color 0.2s ease; }
+    .pill-btn__inner--arrow { padding: 0.375rem 0.375rem 0.375rem 1.5rem; }
+    .pill-btn--dark .pill-btn__inner { background: var(--accent); color: #FFFFFF; }
+    .pill-btn--dark:hover .pill-btn__inner { background: #0B4A42; }
+    .pill-btn--light .pill-btn__inner { background: var(--surface); color: var(--foreground); }
+    .pill-btn--light:hover .pill-btn__inner { background: var(--surface-2); }
+    .pill-btn--outline .pill-btn__inner { border: 1px solid var(--line); background: #FFFFFF; color: var(--foreground); }
+    .pill-btn--outline:hover .pill-btn__inner { background: var(--surface); }
+    .pill-btn__badge { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: var(--radius-pill); font-size: 1rem; flex-shrink: 0; }
+    .pill-btn--dark .pill-btn__badge { background: #FFFFFF; color: var(--accent); }
+    .pill-btn--light .pill-btn__badge { background: var(--ink); color: #FFFFFF; }
+
+    /* Header (Shell Parity) */
+    .site-header { position: relative; border-bottom: 1px solid var(--line); background: var(--background); z-index: 50; }
+    .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem; }
+    .brand-btn { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .brand-btn__inner { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; color: var(--foreground); }
+    .brand-btn__mark { font-size: 1.25rem; color: var(--accent); }
+
+    .primary-nav { display: none; }
+    .primary-nav__list { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; font-weight: 500; color: var(--foreground); }
+    .primary-nav__btn { display: inline-flex; align-items: center; padding-block: 0.375rem; }
+    .primary-nav__label { display: inline-flex; align-items: center; gap: 0.25rem; opacity: 0.85; transition: opacity 0.2s ease; }
+    .primary-nav__btn:hover .primary-nav__label, .primary-nav__btn[aria-current="page"] .primary-nav__label { opacity: 1; color: var(--accent); font-weight: 600; }
+    .primary-nav__caret { font-size: 0.75rem; opacity: 0.6; }
+
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .clock-chip { display: none; align-items: center; gap: 0.75rem; border: 1px solid var(--line); background: #FFFFFF; border-radius: var(--radius-control); padding: 0.5rem 0.75rem; font-size: 0.75rem; color: var(--muted); }
+    .clock-chip__label { color: var(--subtle); }
+    .clock-chip__time { min-width: 3.5rem; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--foreground); }
+    .clock-chip__dot { color: var(--line); }
+    .clock-chip__date { font-weight: 500; }
+
+    .menu-btn { border: 1px solid var(--line); background: #FFFFFF; border-radius: var(--radius-control); transition: background-color 0.2s ease; }
+    .menu-btn:hover { background: var(--surface); }
+    .menu-btn__inner { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--foreground); }
+    .menu-btn__inner .icon { font-size: 0.875rem; }
+    .menu-btn__text { display: none; }
+    @media (min-width: 640px) { .site-header__inner { padding: 1.5rem 2rem; } .menu-btn__text { display: inline; } }
+    @media (min-width: 768px) { .clock-chip { display: flex; } }
+    @media (min-width: 1024px) { .primary-nav { display: flex; } }
+
+    /* Page Header */
+    main { flex: 1; }
+    .booking-hero { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .booking-hero__inner { padding: 3.5rem 1.25rem 3rem; display: flex; flex-direction: column; gap: 1rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--accent); width: fit-content; margin-bottom: 0.5rem; }
+    .back-link:hover { text-decoration: underline; }
+    .booking-hero__title { font-size: 2.25rem; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; color: var(--foreground); }
+    .booking-hero__subtitle { font-size: 1rem; color: var(--muted); max-width: 40rem; }
+    @media (min-width: 640px) {
+      .booking-hero__inner { padding: 4rem 2rem 3.5rem; }
+      .booking-hero__title { font-size: 3rem; }
+    }
+
+    /* Booking Grid */
+    .booking-section { background: var(--background); }
+    .booking-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.25rem 6rem; align-items: start; }
+    @media (min-width: 640px) { .booking-grid { padding-inline: 2rem; } }
+    @media (min-width: 1024px) { .booking-grid { grid-template-columns: 1.45fr 1fr; gap: 3rem; padding: 4rem 2rem 7rem; } }
+
+    .booking-form-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card-sm);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    @media (min-width: 640px) { .booking-form-card { padding: 2.25rem; } }
+
+    .form-section { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+    .form-section:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .form-section__title { font-size: 1.125rem; font-weight: 600; color: var(--foreground); }
+
+    .fields-row { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .fields-row { grid-template-columns: repeat(2, 1fr); } }
+
+    .field { display: flex; flex-direction: column; gap: 0.45rem; }
+    .field__label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    .field__control {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-control);
+      padding: 0.75rem 1rem;
+      font-size: 0.9375rem;
+      min-height: 2.875rem;
+      color: var(--foreground);
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .field__control:focus { border-color: var(--accent); background: #FFFFFF; }
+    textarea.field__control { resize: vertical; min-height: 5.5rem; }
+
+    .slot-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .slot-chip {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--foreground);
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.1rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .slot-chip:hover { background: var(--surface); }
+    .slot-chip.is-selected { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.5rem; }
+    .form-note { font-size: 0.8125rem; color: var(--subtle); }
+
+    /* Confirmation Panel */
+    .confirmation-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card-sm);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .confirmation-badge {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+    .confirmation-title { font-size: 1.5rem; font-weight: 600; color: var(--foreground); }
+    .confirmation-desc { font-size: 0.9375rem; color: var(--muted); max-width: 38ch; }
+
+    /* Summary Sidebar */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card-sm);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .summary-card__title { font-size: 1.125rem; font-weight: 600; color: var(--foreground); }
+    .summary-list { display: flex; flex-direction: column; gap: 1rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 1.25rem; }
+    .summary-row { display: flex; flex-direction: column; gap: 0.2rem; }
+    .summary-row__label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); }
+    .summary-row__value { font-size: 0.9375rem; font-weight: 500; color: var(--foreground); font-variant-numeric: tabular-nums; }
+    .summary-notice { font-size: 0.8125rem; color: var(--muted); line-height: 1.55; }
+    .summary-emergency {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .summary-emergency__label { font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .summary-emergency__tel { font-size: 0.9375rem; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
+
+    /* Footer (Shell Parity) */
+    .site-footer { position: relative; overflow: hidden; border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--ink); color: #FFFFFF; }
+    .site-footer__inner { position: relative; z-index: 10; padding: 5rem 1.25rem 2.5rem; }
+    .site-footer__cta-row { display: flex; flex-direction: column; gap: 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 4rem; }
+    .site-footer__cta-title { max-width: 17ch; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    .site-footer__cols { display: grid; grid-template-columns: 1fr; gap: 3rem; padding-block: 4rem; }
+    .site-footer__brand { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem; }
+    .site-footer__brand .icon { font-size: 1.25rem; color: #FFFFFF; }
+    .site-footer__tagline { max-width: 20rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); }
+    .site-footer__col-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.55); margin-bottom: 1.25rem; }
+    .site-footer__links { display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; }
+    .animated-link { display: inline-flex; }
+    .animated-link__inner { display: inline-block; color: rgba(255, 255, 255, 0.82); transition: color 0.2s ease; }
+    .animated-link:hover .animated-link__inner { color: #FFFFFF; }
+    .site-footer__legal { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 2rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65); }
+    .site-footer__legal-links { display: flex; gap: 1.5rem; }
+    .site-footer__watermark { position: absolute; inset-inline: 0; bottom: -1rem; z-index: 0; text-align: center; pointer-events: none; user-select: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; line-height: 1; font-size: var(--text-watermark); color: rgba(255, 255, 255, 0.04); letter-spacing: -0.04em; }
+    @media (min-width: 640px) { .site-footer__inner { padding-inline: 2rem; } .site-footer__cta-title { font-size: 3rem; } .site-footer__legal { flex-direction: row; } }
+    @media (min-width: 768px) { .site-footer__cta-title { font-size: 3.75rem; } .site-footer__cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .site-footer__inner { padding-top: 6rem; } .site-footer__cta-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } .site-footer__cols { grid-template-columns: repeat(4, 1fr); } }
+
+    /* Smooth Motion & Interactive Micro-animations */
+    html { scroll-behavior: smooth; }
+    .pill-btn__inner { transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pill-btn:hover .pill-btn__inner { transform: translateY(-2px); }
+    .pill-btn:active .pill-btn__inner { transform: translateY(0) scale(0.98); }
+    .pill-btn__arrow { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .pill-btn:hover .pill-btn__arrow { transform: translateX(3px); }
+    .menu-btn, .slot-chip, .back-link {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .menu-btn:hover, .slot-chip:hover { transform: translateY(-1px); }
+    .menu-btn:active, .slot-chip:active { transform: scale(0.96); }
+    .back-link:hover { transform: translateX(-3px); }
+    .animated-link__inner { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease; }
+    .animated-link:hover .animated-link__inner { transform: translateX(4px); }
+
+    /* Navigation Drawer */
+    .nav-menu { position: fixed; inset: 0; z-index: 115; display: flex; flex-direction: column; background: var(--ink); color: #FFFFFF; opacity: 0; transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-menu[hidden] { display: none !important; }
+    .nav-menu.is-open { opacity: 1; }
+    .nav-menu__top { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; }
+    .nav-menu__brand { display: flex; align-items: center; gap: 0.5rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.125rem; font-weight: 600; }
+    .nav-menu__close { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius-control); padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.85); transition: border-color 0.2s ease, background-color 0.2s ease; }
+    .nav-menu__close:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+    .nav-menu__center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-inline: 2rem; max-width: var(--container-shell); margin-inline: auto; width: 100%; }
+    .nav-menu__list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .nav-menu__item-btn { width: 100%; display: flex; align-items: baseline; gap: 1.25rem; padding-block: 0.45rem; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.75); transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .nav-menu__item-btn:hover { color: #FFFFFF; transform: translateX(6px); }
+    .nav-menu__item-num { font-size: 0.875rem; font-weight: 500; color: rgba(255, 255, 255, 0.45); font-variant-numeric: tabular-nums; }
+    .nav-menu__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 1.5rem 2rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.65); }
+    @media (min-width: 640px) { .nav-menu__item-btn { font-size: 3rem; } }
+  </style>
+<style id="menu-click-fix">
+  .site-header, .primary-nav, .menu-btn, .nav-menu__close, .nav-menu__item-btn { cursor: pointer; position: relative; }
+  .nav-menu:not(.is-open) { pointer-events: none; }
+  .nav-menu.is-open { pointer-events: auto; opacity: 1; }
+  dialog[open] { z-index: 200; }
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Fixed Header (Shell Parity) -->
+  <header id="site-header" class="site-header">
+    <div class="shell site-header__inner">
+      <a href="/index.html" class="brand-btn" aria-label="RS Puspa Husada Beranda">
+        <span class="brand-btn__inner">
+          <svg class="icon brand-btn__mark" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"></path>
+          </svg>
+          <span>RS Puspa Husada</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navigasi utama">
+        <ul class="primary-nav__list">
+          <li><a href="/index.html#home" class="primary-nav__btn"><span class="primary-nav__label">Beranda</span></a></li>
+          <li><a href="/index.html" class="primary-nav__btn"><span class="primary-nav__label">Pusat Unggulan</span></a></li>
+          <li><a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_cari_dokter_jadwal_praktik/code.html" class="primary-nav__btn"><span class="primary-nav__label">Poliklinik <span class="primary-nav__caret" aria-hidden="true">▾</span></span></a></li>
+          <li><a href="/index.html#about" class="primary-nav__btn"><span class="primary-nav__label">Tentang RS</span></a></li>
+          <li><a href="/index.html#stats" class="primary-nav__btn"><span class="primary-nav__label">Akreditasi</span></a></li>
+          <li><button type="button" class="primary-nav__btn" aria-current="page"><span class="primary-nav__label">Janji Temu</span></button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="clock-chip" aria-label="Waktu lokal rumah sakit">
+          <span class="clock-chip__label">Waktu lokal</span>
+          <span id="header-clock-time" class="clock-chip__time">09.41</span>
+          <span class="clock-chip__dot" aria-hidden="true">•</span>
+          <span id="header-clock-date" class="clock-chip__date">IGD 24 Jam</span>
+        </div>
+        <button type="button" id="open-menu-btn" class="menu-btn" aria-haspopup="dialog" aria-controls="nav-menu">
+          <span class="menu-btn__inner">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <span class="menu-btn__text">Menu</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Page Header -->
+    <section class="booking-hero">
+      <div class="shell booking-hero__inner">
+        <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_cari_dokter_jadwal_praktik/code.html" class="back-link">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          <span>Kembali ke Cari Dokter</span>
+        </a>
+        <div class="eyebrow">Pendaftaran Poliklinik</div>
+        <h1 class="booking-hero__title">Booking Janji Temu</h1>
+        <p class="booking-hero__subtitle">Lengkapi data pasien dan pilih jadwal konsultasi yang tersedia di RS Puspa Husada.</p>
+      </div>
+    </section>
+
+    <!-- Booking Form & Summary -->
+    <section class="booking-section">
+      <div class="shell booking-grid">
+        <div>
+          <form id="booking-form" class="booking-form-card">
+            <div class="form-section">
+              <h2 class="form-section__title">1. Pilih Poliklinik &amp; Dokter</h2>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="clinic-select" class="field__label">Poliklinik</label>
+                  <select id="clinic-select" class="field__control">
+                    <option value="Poli Ibu &amp; Persalinan (Kebidanan)">Poli Ibu &amp; Persalinan (Kebidanan)</option>
+                    <option value="Poli Anak &amp; Imunisasi">Poli Anak &amp; Imunisasi</option>
+                    <option value="Poli Penyakit Dalam">Poli Penyakit Dalam</option>
+                    <option value="Poli Bedah Umum">Poli Bedah Umum</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="doctor-select" class="field__label">Dokter Spesialis</label>
+                  <select id="doctor-select" class="field__control">
+                    <option value="dr. Ratna Sari Dewi, Sp.OG">dr. Ratna Sari Dewi, Sp.OG</option>
+                    <option value="dr. Maya Putri Lestari, Sp.OG(K)">dr. Maya Putri Lestari, Sp.OG(K)</option>
+                    <option value="dr. Hendra Wijaya, Sp.A">dr. Hendra Wijaya, Sp.A</option>
+                    <option value="dr. Arif Rahman, Sp.A(K)">dr. Arif Rahman, Sp.A(K)</option>
+                    <option value="dr. Nadia Kusuma, Sp.PD">dr. Nadia Kusuma, Sp.PD</option>
+                    <option value="dr. Budi Santoso, Sp.B">dr. Budi Santoso, Sp.B</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="form-section__title">2. Tanggal &amp; Slot Waktu</h2>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="visit-date" class="field__label">Tanggal Kunjungan</label>
+                  <input type="date" id="visit-date" class="field__control" value="2026-12-22" required>
+                </div>
+                <div class="field">
+                  <label for="payment-select" class="field__label">Penjaminan</label>
+                  <select id="payment-select" class="field__control">
+                    <option value="Pribadi / Umum">Pribadi / Umum</option>
+                    <option value="BPJS Kesehatan">BPJS Kesehatan</option>
+                    <option value="Asuransi Swasta (Prudential / Allianz / AXA)">Asuransi Swasta</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field__label">Pilih Jam Praktik Tersedia</span>
+                <div class="slot-grid" role="radiogroup" aria-label="Jam praktik tersedia">
+                  <button type="button" class="slot-chip is-selected" data-slot="09.00 – 09.30 WIB">09.00 WIB</button>
+                  <button type="button" class="slot-chip" data-slot="10.00 – 10.30 WIB">10.00 WIB</button>
+                  <button type="button" class="slot-chip" data-slot="11.00 – 11.30 WIB">11.00 WIB</button>
+                  <button type="button" class="slot-chip" data-slot="14.00 – 14.30 WIB">14.00 WIB</button>
+                  <button type="button" class="slot-chip" data-slot="16.00 – 16.30 WIB">16.00 WIB</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="form-section__title">3. Data Pasien</h2>
+              <div class="fields-row">
+                <div class="field">
+                  <label for="patient-name" class="field__label">Nama Lengkap Pasien</label>
+                  <input type="text" id="patient-name" class="field__control" placeholder="Contoh: Ibu Siti Rahmawati" required>
+                </div>
+                <div class="field">
+                  <label for="patient-phone" class="field__label">Nomor WhatsApp</label>
+                  <input type="tel" id="patient-phone" class="field__control" placeholder="0812-xxxx-xxxx" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="patient-notes" class="field__label">Keluhan Singkat (Opsional)</label>
+                <textarea id="patient-notes" class="field__control" placeholder="Tuliskan keluhan atau keperluan pemeriksaan..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <span class="form-note">Konfirmasi antrean dikirim melalui WhatsApp.</span>
+              <button type="submit" class="pill-btn pill-btn--dark">
+                <span class="pill-btn__inner pill-btn__inner--arrow">
+                  <span>Konfirmasi Janji Temu</span>
+                  <span class="pill-btn__badge" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </form>
+
+          <div id="confirmation-panel" class="confirmation-panel" hidden>
+            <div class="confirmation-badge" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            </div>
+            <h2 class="confirmation-title">Janji Temu Terdaftar</h2>
+            <p id="confirmation-desc" class="confirmation-desc">Permintaan konsultasi Anda telah kami terima. Tim registrasi RS Puspa Husada akan mengirimkan nomor antrean melalui WhatsApp.</p>
+            <button type="button" id="new-booking-btn" class="pill-btn pill-btn--outline">
+              <span class="pill-btn__inner"><span>Buat Janji Lainnya</span></span>
+            </button>
+          </div>
+        </div>
+
+        <aside aria-label="Ringkasan janji temu">
+          <div class="summary-card">
+            <h2 class="summary-card__title">Ringkasan Konsultasi</h2>
+            <div class="summary-list">
+              <div class="summary-row">
+                <span class="summary-row__label">Poliklinik</span>
+                <span id="summary-clinic" class="summary-row__value">Poli Ibu &amp; Persalinan (Kebidanan)</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row__label">Dokter Spesialis</span>
+                <span id="summary-doctor" class="summary-row__value">dr. Ratna Sari Dewi, Sp.OG</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row__label">Tanggal &amp; Jam</span>
+                <span id="summary-datetime" class="summary-row__value">22 Des 2026 • 09.00 – 09.30 WIB</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row__label">Penjaminan</span>
+                <span id="summary-payment" class="summary-row__value">Pribadi / Umum</span>
+              </div>
+            </div>
+            <p class="summary-notice">Harap tiba 15 menit sebelum jadwal konsultasi dengan membawa kartu identitas atau kartu peserta asuransi.</p>
+            <div class="summary-emergency">
+              <span class="summary-emergency__label">Kondisi Darurat 24 Jam</span>
+              <a href="tel:+62215550199" class="summary-emergency__tel">IGD RS Puspa Husada • (021) 555-0199</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Shell Parity) -->
+  <footer id="footer" class="site-footer">
+    <div class="shell site-footer__inner">
+      <div class="site-footer__cta-row">
+        <h2 class="site-footer__cta-title">Butuh konsultasi dokter? Kami siap mendampingi.</h2>
+        <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_cari_dokter_jadwal_praktik/code.html" class="pill-btn pill-btn--light">
+          <span class="pill-btn__inner pill-btn__inner--arrow">
+            <span>Cari Dokter</span>
+            <span class="pill-btn__badge" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+            </span>
+          </span>
+        </a>
+      </div>
+
+      <div class="site-footer__cols">
+        <div>
+          <div class="site-footer__brand">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"></path></svg>
+            <span>RS Puspa Husada</span>
+          </div>
+          <p class="site-footer__tagline">Rumah sakit ibu, anak, dan keluarga dengan perawatan berbasis bukti dan pendampingan yang hangat.</p>
+        </div>
+
+        <div>
+          <h3 class="site-footer__col-title">Rumah Sakit</h3>
+          <ul class="site-footer__links">
+            <li><a href="/index.html#about" class="animated-link"><span class="animated-link__inner">Tentang RS</span></a></li>
+            <li><a href="/index.html#stats" class="animated-link"><span class="animated-link__inner">Akreditasi &amp; Mutu</span></a></li>
+            <li><a href="/index.html#partners" class="animated-link"><span class="animated-link__inner">Mitra Asuransi</span></a></li>
+            <li><a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_cari_dokter_jadwal_praktik/code.html" class="animated-link"><span class="animated-link__inner">Cari Dokter</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="site-footer__col-title">Layanan Medis</h3>
+          <ul class="site-footer__links">
+            <li><a href="/index.html#services" class="animated-link"><span class="animated-link__inner">IGD 24 Jam</span></a></li>
+            <li><a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_booking_janji_temu/code.html" class="animated-link"><span class="animated-link__inner">Poli Ibu &amp; Anak</span></a></li>
+            <li><a href="/index.html#services" class="animated-link"><span class="animated-link__inner">Lab &amp; Radiologi</span></a></li>
+            <li><a href="/index.html#services" class="animated-link"><span class="animated-link__inner">Medical Check-Up</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="site-footer__col-title">Kontak &amp; Darurat</h3>
+          <ul class="site-footer__links">
+            <li><a href="tel:+62215550199" class="animated-link"><span class="animated-link__inner">IGD (021) 555-0199</span></a></li>
+            <li><a href="#footer" class="animated-link"><span class="animated-link__inner">Instagram</span></a></li>
+            <li><a href="#footer" class="animated-link"><span class="animated-link__inner">LinkedIn</span></a></li>
+            <li><a href="#footer" class="animated-link"><span class="animated-link__inner">YouTube</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__legal">
+        <span>© 2025 RS Puspa Husada. Seluruh hak cipta dilindungi.</span>
+        <div class="site-footer__legal-links">
+          <a href="#footer" class="animated-link"><span class="animated-link__inner">Privasi Pasien</span></a>
+          <a href="#footer" class="animated-link"><span class="animated-link__inner">Hak &amp; Kewajiban</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__watermark" aria-hidden="true">PUSPA HUSADA</div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('booking-form');
+      var confirmation = document.getElementById('confirmation-panel');
+      var confirmationDesc = document.getElementById('confirmation-desc');
+      var newBtn = document.getElementById('new-booking-btn');
+      var clinicSelect = document.getElementById('clinic-select');
+      var doctorSelect = document.getElementById('doctor-select');
+      var dateInput = document.getElementById('visit-date');
+      var paymentSelect = document.getElementById('payment-select');
+      var patientNameInput = document.getElementById('patient-name');
+      var slotChips = document.querySelectorAll('.slot-chip');
+
+      var sumClinic = document.getElementById('summary-clinic');
+      var sumDoctor = document.getElementById('summary-doctor');
+      var sumDatetime = document.getElementById('summary-datetime');
+      var sumPayment = document.getElementById('summary-payment');
+
+      var selectedSlot = '09.00 – 09.30 WIB';
+
+      var clinicDoctors = {
+        'Poli Ibu & Persalinan (Kebidanan)': [
+          'dr. Ratna Sari Dewi, Sp.OG',
+          'dr. Maya Putri Lestari, Sp.OG(K)'
+        ],
+        'Poli Anak & Imunisasi': [
+          'dr. Hendra Wijaya, Sp.A',
+          'dr. Arif Rahman, Sp.A(K)'
+        ],
+        'Poli Penyakit Dalam': [
+          'dr. Nadia Kusuma, Sp.PD'
+        ],
+        'Poli Bedah Umum': [
+          'dr. Budi Santoso, Sp.B'
+        ]
+      };
+
+      function updateDoctorOptions(preferredDoctor) {
+        var list = clinicDoctors[clinicSelect.value] || [];
+        doctorSelect.innerHTML = '';
+        list.forEach(function (doc) {
+          var opt = document.createElement('option');
+          opt.value = doc;
+          opt.textContent = doc;
+          doctorSelect.appendChild(opt);
+        });
+        if (preferredDoctor && list.indexOf(preferredDoctor) !== -1) {
+          doctorSelect.value = preferredDoctor;
+        }
+      }
+
+      function formatDateID(iso) {
+        if (!iso) return '22 Des 2026';
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        var parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return parseInt(parts[2], 10) + ' ' + months[parseInt(parts[1], 10) - 1] + ' ' + parts[0];
+      }
+
+      function syncSummary() {
+        sumClinic.textContent = clinicSelect.value;
+        sumDoctor.textContent = doctorSelect.value;
+        sumDatetime.textContent = formatDateID(dateInput.value) + ' • ' + selectedSlot;
+        sumPayment.textContent = paymentSelect.value;
+      }
+
+      // Pre-fill from URL query parameters if linked from CariDokter
+      var params = new URLSearchParams(window.location.search);
+      var paramClinic = params.get('clinic');
+      var paramDoctor = params.get('doctor');
+      if (paramClinic && clinicDoctors[paramClinic]) {
+        clinicSelect.value = paramClinic;
+      }
+      updateDoctorOptions(paramDoctor);
+      syncSummary();
+
+      clinicSelect.addEventListener('change', function () {
+        updateDoctorOptions();
+        syncSummary();
+      });
+      doctorSelect.addEventListener('change', syncSummary);
+      dateInput.addEventListener('change', syncSummary);
+      paymentSelect.addEventListener('change', syncSummary);
+
+      slotChips.forEach(function (chip) {
+        chip.setAttribute('role', 'radio');
+        chip.setAttribute('aria-checked', chip.classList.contains('is-selected') ? 'true' : 'false');
+        chip.addEventListener('click', function () {
+          slotChips.forEach(function (c) {
+            c.classList.remove('is-selected');
+            c.setAttribute('aria-checked', 'false');
+          });
+          chip.classList.add('is-selected');
+          chip.setAttribute('aria-checked', 'true');
+          selectedSlot = chip.dataset.slot || chip.textContent;
+          syncSummary();
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var patientName = patientNameInput && patientNameInput.value.trim() ? patientNameInput.value.trim() : 'Anda';
+        if (confirmationDesc) {
+          confirmationDesc.textContent = 'Terima kasih, ' + patientName + '. Pendaftaran konsultasi dengan ' + doctorSelect.value + ' (' + clinicSelect.value + ') pada ' + formatDateID(dateInput.value) + ' pukul ' + selectedSlot + ' telah kami terima. Tim registrasi RS Puspa Husada akan mengirimkan nomor antrean melalui WhatsApp.';
+        }
+        form.hidden = true;
+        confirmation.hidden = false;
+      });
+
+      newBtn.addEventListener('click', function () {
+        form.reset();
+        updateDoctorOptions();
+        syncSummary();
+        confirmation.hidden = true;
+        form.hidden = false;
+      });
+
+      // Live Hospital Clock
+      var clockTime = document.getElementById('header-clock-time');
+      var clockDate = document.getElementById('header-clock-date');
+      function updateClock() {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, '0');
+        var mm = String(now.getMinutes()).padStart(2, '0');
+        if (clockTime) clockTime.textContent = hh + '.' + mm;
+        if (clockDate) clockDate.textContent = 'IGD 24 Jam';
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // Navigation Drawer
+      var navMenu = document.getElementById('nav-menu');
+      var openMenuBtn = document.getElementById('open-menu-btn');
+      var closeMenuBtn = document.getElementById('close-menu-btn');
+
+      function openMenu() {
+        if (!navMenu) return;
+        navMenu.hidden = false;
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () { navMenu.classList.add('is-open'); });
+      }
+      function closeMenu() {
+        if (!navMenu) return;
+        navMenu.classList.remove('is-open');
+        document.body.style.overflow = '';
+        setTimeout(function () { navMenu.hidden = true; }, 260);
+      }
+      if (openMenuBtn) openMenuBtn.addEventListener('click', openMenu);
+      if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navMenu && !navMenu.hidden) closeMenu();
+      });
+    })();
+  </script>
+
+  <!-- Full-screen Navigation Drawer -->
+  <nav id="nav-menu" class="nav-menu" aria-label="Menu navigasi" hidden>
+    <div class="nav-menu__top">
+      <span class="nav-menu__brand">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent);"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"></path></svg>
+        <span>RS Puspa Husada</span>
+      </span>
+      <button type="button" id="close-menu-btn" class="nav-menu__close">
+        <span>Tutup</span>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="nav-menu__center">
+      <ul class="nav-menu__list">
+        <li><a href="/index.html" class="nav-menu__item-btn"><span class="nav-menu__item-num">01</span><span>Beranda</span></a></li>
+        <li><a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_cari_dokter_jadwal_praktik/code.html" class="nav-menu__item-btn"><span class="nav-menu__item-num">02</span><span>Cari Dokter &amp; Jadwal</span></a></li>
+       <li><a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_booking_janji_temu/code.html" class="nav-menu__item-btn"><span class="nav-menu__item-num">03</span><span>Booking Janji Temu</span></a></li>
+        <li><a href="/index.html#about" class="nav-menu__item-btn"><span class="nav-menu__item-num">05</span><span>Tentang RS</span></a></li>
+        <li><a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_portal_login_staf/code.html" class="nav-menu__item-btn"><span class="nav-menu__item-num">06</span><span>Portal Staf</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-menu__bottom">
+      <span>IGD 24 Jam • (021) 555-0199</span>
+      <span>RS Puspa Husada • Ibu, Anak &amp; Keluarga</span>
+    </div>
+  </nav>
+
+
+</body></html>

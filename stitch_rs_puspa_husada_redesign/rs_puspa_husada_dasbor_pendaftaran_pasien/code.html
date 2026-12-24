@@ -1,0 +1,1496 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RS Puspa Husada — Dasbor Pendaftaran Pasien</title>
+  <meta name="description" content="Dasbor pendaftaran pasien dan antrean poliklinik RS Puspa Husada untuk staf klinis dan administrasi.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+  <style data-stitch-css-vh="77838ce3dfe5bc4b===
+    :root {
+      --background: #FFFFFF;
+      --surface: #F8F9FA;
+      --surface-2: #F1F5F9;
+      --line: #E2E8F0;
+      --foreground: #1E293B;
+      --ink: #1E293B;
+      --muted: #475569;
+      --subtle: #64748B;
+      --accent: #0F5C52;
+      --accent-hover: #0B4A42;
+      --accent-soft: #EBF5F3;
+      --warn-bg: #FEF3C7;
+      --warn-fg: #92400E;
+      --info-bg: #E0F2FE;
+      --info-fg: #075985;
+      --radius-card: 1rem;
+      --radius-control: 0.625rem;
+      --font-display: &#39;Plus Jakarta Sans&#39;, &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      background: var(--surface);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .icon { width: 1.125rem; height: 1.125rem; display: block; flex-shrink: 0; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* App Shell */
+    .dash-layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 16.5rem minmax(0, 1fr);
+    }
+
+    /* Sidebar */
+    .dash-sidebar {
+      background: var(--ink);
+      color: #F8FAFC;
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 0.5rem;
+    }
+    .brand-lockup__badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .brand-lockup__name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+    .brand-lockup__sub {
+      display: block;
+      font-size: 0.6875rem;
+      color: #94A3B8;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      margin-top: 1.75rem;
+    }
+    .sidebar-nav__label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      padding: 0 0.625rem;
+      margin: 0 0 0.375rem;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: var(--radius-control);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #CBD5E1;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .sidebar-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+    .sidebar-link.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .staff-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .staff-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 0.375rem;
+    }
+    .staff-avatar {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .staff-name {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .staff-role {
+      display: block;
+      font-size: 0.75rem;
+      color: #94A3B8;
+    }
+    .logout-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5625rem 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #E2E8F0;
+      transition: background 180ms ease;
+    }
+    .logout-link:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* Main Workspace */
+    .dash-main {
+      padding: 2rem 2.5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .dash-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.375rem;
+    }
+    .dash-eyebrow::before {
+      content: &#39;&#39;;
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .dash-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.25rem;
+      color: var(--foreground);
+    }
+    .dash-subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .dash-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .btn-primary {
+      height: 2.625rem;
+      padding: 0 1.125rem;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .kpi-card {
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 1.25rem 1.375rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .kpi-card__label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .kpi-card__value {
+      font-family: var(--font-display);
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+      line-height: 1.1;
+    }
+    .kpi-card__note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Filter Panel */
+    .panel-card {
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .toolbar {
+      padding: 1.125rem 1.375rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      height: 2.125rem;
+      padding: 0 0.875rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .chip-btn:hover { border-color: #CBD5E1; color: var(--foreground); }
+    .chip-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+    .search-input, .select-input {
+      height: 2.25rem;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--foreground);
+      font-size: 0.8125rem;
+    }
+    .search-input { min-width: 15.5rem; }
+    .search-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--background);
+    }
+
+    /* Queue Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      padding: 0.875rem 1.25rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 1rem 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--foreground);
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface); }
+
+    .queue-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--foreground);
+    }
+    .patient-name {
+      display: block;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    .patient-rm {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--subtle);
+    }
+    .clinic-name {
+      display: block;
+      font-weight: 500;
+      color: var(--foreground);
+    }
+    .doctor-name {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-pill--waiting { background: var(--warn-bg); color: var(--warn-fg); }
+    .status-pill--active { background: var(--info-bg); color: var(--info-fg); }
+    .status-pill--done { background: var(--accent-soft); color: var(--accent); }
+
+    .row-action-btn {
+      height: 2rem;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 160ms ease;
+    }
+    .row-action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .row-action-btn[disabled] {
+      opacity: 0.5;
+      cursor: default;
+      border-color: var(--line);
+      color: var(--subtle);
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      color: var(--subtle);
+    }
+
+    /* Quick Walk-in Modal */
+    dialog.walkin-dialog {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: 28rem;
+      width: calc(100% - 2rem);
+      margin: auto;
+    }
+    dialog.walkin-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .modal-card {
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 1.75rem;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .modal-close {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+    .field label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    .field input, .field select {
+      height: 2.5rem;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--background);
+      font-size: 0.875rem;
+      color: var(--foreground);
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.625rem;
+      margin-top: 0.5rem;
+    }
+    .btn-outline {
+      height: 2.5rem;
+      padding: 0 1rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .dash-layout { grid-template-columns: minmax(0, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .dash-main { padding: 1.5rem 1rem 2.5rem; }
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  ">
+    :root {
+      --background: #FFFFFF;
+      --surface: #F8F9FA;
+      --surface-2: #F1F5F9;
+      --line: #E2E8F0;
+      --foreground: #1E293B;
+      --ink: #1E293B;
+      --muted: #475569;
+      --subtle: #64748B;
+      --accent: #0F5C52;
+      --accent-hover: #0B4A42;
+      --accent-soft: #EBF5F3;
+      --warn-bg: #FEF3C7;
+      --warn-fg: #92400E;
+      --info-bg: #E0F2FE;
+      --info-fg: #075985;
+      --radius-card: 1rem;
+      --radius-control: 0.625rem;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      background: var(--surface);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .icon { width: 1.125rem; height: 1.125rem; display: block; flex-shrink: 0; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* App Shell */
+    .dash-layout {
+      min-height: 1024px;
+      display: grid;
+      grid-template-columns: 16.5rem minmax(0, 1fr);
+    }
+
+    /* Sidebar */
+    .dash-sidebar {
+      background: var(--ink);
+      color: #F8FAFC;
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 0.5rem;
+    }
+    .brand-lockup__badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .brand-lockup__name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+    .brand-lockup__sub {
+      display: block;
+      font-size: 0.6875rem;
+      color: #94A3B8;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      margin-top: 1.75rem;
+    }
+    .sidebar-nav__label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      padding: 0 0.625rem;
+      margin: 0 0 0.375rem;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: var(--radius-control);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #CBD5E1;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .sidebar-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+    .sidebar-link.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .staff-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .staff-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 0.375rem;
+    }
+    .staff-avatar {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .staff-name {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .staff-role {
+      display: block;
+      font-size: 0.75rem;
+      color: #94A3B8;
+    }
+    .logout-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5625rem 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #E2E8F0;
+      transition: background 180ms ease;
+    }
+    .logout-link:hover { background: rgba(255, 255, 255, 0.08); }
+
+    /* Main Workspace */
+    .dash-main {
+      padding: 2rem 2.5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .dash-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.375rem;
+    }
+    .dash-eyebrow::before {
+      content: '';
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .dash-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.25rem;
+      color: var(--foreground);
+    }
+    .dash-subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .dash-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .btn-primary {
+      height: 2.625rem;
+      padding: 0 1.125rem;
+      border: 0;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .kpi-card {
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 1.25rem 1.375rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .kpi-card__label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .kpi-card__value {
+      font-family: var(--font-display);
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+      line-height: 1.1;
+    }
+    .kpi-card__note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Filter Panel */
+    .panel-card {
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .toolbar {
+      padding: 1.125rem 1.375rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      height: 2.125rem;
+      padding: 0 0.875rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .chip-btn:hover { border-color: #CBD5E1; color: var(--foreground); }
+    .chip-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+    .search-input, .select-input {
+      height: 2.25rem;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--foreground);
+      font-size: 0.8125rem;
+    }
+    .search-input { min-width: 15.5rem; }
+    .search-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--background);
+    }
+
+    /* Queue Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      padding: 0.875rem 1.25rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 1rem 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--foreground);
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface); }
+
+    .queue-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--foreground);
+    }
+    .patient-name {
+      display: block;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    .patient-rm {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--subtle);
+    }
+    .clinic-name {
+      display: block;
+      font-weight: 500;
+      color: var(--foreground);
+    }
+    .doctor-name {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-pill--waiting { background: var(--warn-bg); color: var(--warn-fg); }
+    .status-pill--active { background: var(--info-bg); color: var(--info-fg); }
+    .status-pill--done { background: var(--accent-soft); color: var(--accent); }
+
+    .row-action-btn {
+      height: 2rem;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 160ms ease;
+    }
+    .row-action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .row-action-btn[disabled] {
+      opacity: 0.5;
+      cursor: default;
+      border-color: var(--line);
+      color: var(--subtle);
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      color: var(--subtle);
+    }
+
+    /* Quick Walk-in Modal */
+    dialog.walkin-dialog {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: 28rem;
+      width: calc(100% - 2rem);
+      margin: auto;
+    }
+    dialog.walkin-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .modal-card {
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 1.75rem;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .modal-close {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+    .field label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    .field input, .field select {
+      height: 2.5rem;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--background);
+      font-size: 0.875rem;
+      color: var(--foreground);
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.625rem;
+      margin-top: 0.5rem;
+    }
+    .btn-outline {
+      height: 2.5rem;
+      padding: 0 1rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .dash-layout { grid-template-columns: minmax(0, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .dash-main { padding: 1.5rem 1rem 2.5rem; }
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+<style id="menu-click-fix">
+  .site-header, .primary-nav, .menu-btn, .nav-menu__close, .nav-menu__item-btn { cursor: pointer; position: relative; }
+  .nav-menu:not(.is-open) { pointer-events: none; }
+  .nav-menu.is-open { pointer-events: auto; opacity: 1; }
+  dialog[open] { z-index: 200; }
+</style>
+</head>
+<body>
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" aria-label="Navigasi sistem staf">
+      <div>
+        <div class="brand-lockup">
+          <span class="brand-lockup__badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"></path></svg>
+          </span>
+          <span>
+            <span class="brand-lockup__name">RS PUSPA HUSADA</span>
+            <span class="brand-lockup__sub">Pendaftaran &amp; Rekam Medis</span>
+          </span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Menu utama staf">
+          <p class="sidebar-nav__label">Operasional</p>
+          <a href="#antrean" class="sidebar-link is-active" aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+            <span>Antrean &amp; Pendaftaran</span>
+          </a>
+          <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_rekam_medis_singkat_pasien/code.html?rm=RM-2026-0412" class="sidebar-link">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>
+            <span>Rekam Medis Singkat</span>
+          </a>
+          <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_cari_dokter_jadwal_praktik/code.html" class="sidebar-link">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Jadwal Dokter</span>
+          </a>
+          <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_booking_janji_temu/code.html" class="sidebar-link">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M12 18v-6M9 15h6"></path></svg>
+            <span>Formulir Janji Temu</span>
+          </a>
+          <a href="/index.html" class="sidebar-link">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Beranda Publik</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="staff-box">
+        <div class="staff-info">
+          <span class="staff-avatar" aria-hidden="true">AR</span>
+          <span>
+            <span class="staff-name">Admin Registrasi</span>
+            <span class="staff-role">Shift Pagi • Sesi TLS Aktif</span>
+          </span>
+        </div>
+        <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_portal_login_staf/code.html" class="logout-link">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+          <span>Keluar dari Sesi</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="antrean" class="dash-main">
+      <header class="dash-header">
+        <div>
+          <div class="dash-eyebrow">Selasa, 22 Desember 2026 • Loket Poliklinik</div>
+          <h1 class="dash-title">Dasbor Pendaftaran Pasien</h1>
+          <p class="dash-subtitle">Pantau verifikasi janji temu, antrean poliklinik berjalan, dan registrasi pasien langsung.</p>
+        </div>
+        <div class="dash-actions">
+          <button type="button" id="open-walkin-btn" class="btn-primary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            <span>Daftar Pasien Baru</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Summary -->
+      <section class="kpi-grid" aria-label="Ringkasan kunjungan hari ini">
+        <article class="kpi-card">
+          <span class="kpi-card__label">Total Kunjungan Hari Ini</span>
+          <span id="kpi-total" class="kpi-card__value tabular">6</span>
+          <span class="kpi-card__note">Terdaftar di 4 poliklinik</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-card__label">Menunggu Verifikasi</span>
+          <span id="kpi-waiting" class="kpi-card__value tabular">2</span>
+          <span class="kpi-card__note">Siap dipanggil loket</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-card__label">Sedang Diperiksa</span>
+          <span id="kpi-active" class="kpi-card__value tabular">2</span>
+          <span class="kpi-card__note">Di ruang konsultasi</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-card__label">Selesai Konsultasi</span>
+          <span id="kpi-done" class="kpi-card__value tabular">2</span>
+          <span class="kpi-card__note">Rata-rata tunggu 11 mnt</span>
+        </article>
+      </section>
+
+      <!-- Queue Table Card -->
+      <section class="panel-card" aria-label="Daftar antrean pasien">
+        <div class="toolbar">
+          <div class="toolbar-left" role="group" aria-label="Filter poliklinik">
+            <button type="button" class="chip-btn is-active" data-clinic="all">Semua Poli</button>
+            <button type="button" class="chip-btn" data-clinic="ibu-anak">Poli Ibu &amp; Anak</button>
+            <button type="button" class="chip-btn" data-clinic="penyakit-dalam">Penyakit Dalam</button>
+            <button type="button" class="chip-btn" data-clinic="bedah">Bedah Umum</button>
+          </div>
+          <div class="toolbar-right">
+            <input type="search" id="queue-search" class="search-input" placeholder="Cari pasien, No. RM, atau dokter..." aria-label="Cari pasien">
+            <select id="status-filter" class="select-input" aria-label="Filter status">
+              <option value="all">Semua Status</option>
+              <option value="waiting">Menunggu</option>
+              <option value="active">Diperiksa</option>
+              <option value="done">Selesai</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Antrean</th>
+                <th>Pasien &amp; No. RM</th>
+                <th>Poliklinik &amp; Dokter</th>
+                <th>Jadwal</th>
+                <th>Penjaminan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody">
+              <tr data-clinic="ibu-anak" data-status="waiting" data-search="ibu siti rahmawati rm-2026-0412 dr. ratna sari dewi poli ibu persalinan">
+                <td><span class="queue-num tabular">A-014</span></td>
+                <td>
+                  <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_rekam_medis_singkat_pasien/code.html?rm=RM-2026-0412" class="patient-name" style="color:var(--accent);">Ibu Siti Rahmawati</a>
+                  <span class="patient-rm tabular">RM-2026-0412</span>
+                </td>
+                <td>
+                  <span class="clinic-name">Poli Ibu &amp; Persalinan</span>
+                  <span class="doctor-name">dr. Ratna Sari Dewi, Sp.OG</span>
+                </td>
+                <td class="tabular">09.00 WIB</td>
+                <td>BPJS Kesehatan</td>
+                <td><span class="status-pill status-pill--waiting">Menunggu</span></td>
+                <td><button type="button" class="row-action-btn">Panggil Pasien</button></td>
+              </tr>
+              <tr data-clinic="ibu-anak" data-status="active" data-search="an. kenzie pratama rm-2026-0389 dr. hendra wijaya poli anak imunisasi">
+                <td><span class="queue-num tabular">B-008</span></td>
+                <td>
+                  <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_rekam_medis_singkat_pasien/code.html?rm=RM-2026-0389" class="patient-name" style="color:var(--accent);">An. Kenzie Pratama</a>
+                  <span class="patient-rm tabular">RM-2026-0389</span>
+                </td>
+                <td>
+                  <span class="clinic-name">Poli Anak &amp; Imunisasi</span>
+                  <span class="doctor-name">dr. Hendra Wijaya, Sp.A</span>
+                </td>
+                <td class="tabular">09.00 WIB</td>
+                <td>Pribadi / Umum</td>
+                <td><span class="status-pill status-pill--active">Diperiksa</span></td>
+                <td><button type="button" class="row-action-btn">Tandai Selesai</button></td>
+              </tr>
+              <tr data-clinic="penyakit-dalam" data-status="waiting" data-search="bp. bambang sutrisno rm-2025-1184 dr. nadia kusuma poli penyakit dalam">
+                <td><span class="queue-num tabular">C-005</span></td>
+                <td>
+                  <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_rekam_medis_singkat_pasien/code.html?rm=RM-2025-1184" class="patient-name" style="color:var(--accent);">Bp. Bambang Sutrisno</a>
+                  <span class="patient-rm tabular">RM-2025-1184</span>
+                </td>
+                <td>
+                  <span class="clinic-name">Poli Penyakit Dalam</span>
+                  <span class="doctor-name">dr. Nadia Kusuma, Sp.PD</span>
+                </td>
+                <td class="tabular">10.00 WIB</td>
+                <td>Asuransi Swasta</td>
+                <td><span class="status-pill status-pill--waiting">Menunggu</span></td>
+                <td><button type="button" class="row-action-btn">Panggil Pasien</button></td>
+              </tr>
+              <tr data-clinic="ibu-anak" data-status="active" data-search="ibu dian permata rm-2026-0211 dr. maya putri lestari klinik fetomaternal">
+                <td><span class="queue-num tabular">A-012</span></td>
+                <td>
+                  <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_rekam_medis_singkat_pasien/code.html?rm=RM-2026-0211" class="patient-name" style="color:var(--accent);">Ibu Dian Permata</a>
+                  <span class="patient-rm tabular">RM-2026-0211</span>
+                </td>
+                <td>
+                  <span class="clinic-name">Klinik Fetomaternal</span>
+                  <span class="doctor-name">dr. Maya Putri Lestari, Sp.OG(K)</span>
+                </td>
+                <td class="tabular">09.30 WIB</td>
+                <td>Asuransi Swasta</td>
+                <td><span class="status-pill status-pill--active">Diperiksa</span></td>
+                <td><button type="button" class="row-action-btn">Tandai Selesai</button></td>
+              </tr>
+              <tr data-clinic="bedah" data-status="done" data-search="bp. hendro wibowo rm-2026-0190 dr. budi santoso poli bedah umum">
+                <td><span class="queue-num tabular">D-003</span></td>
+                <td>
+                  <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_rekam_medis_singkat_pasien/code.html?rm=RM-2026-0190" class="patient-name" style="color:var(--accent);">Bp. Hendro Wibowo</a>
+                  <span class="patient-rm tabular">RM-2026-0190</span>
+                </td>
+                <td>
+                  <span class="clinic-name">Poli Bedah Umum</span>
+                  <span class="doctor-name">dr. Budi Santoso, Sp.B</span>
+                </td>
+                <td class="tabular">08.30 WIB</td>
+                <td>BPJS Kesehatan</td>
+                <td><span class="status-pill status-pill--done">Selesai</span></td>
+                <td><button type="button" class="row-action-btn" disabled>Selesai</button></td>
+              </tr>
+              <tr data-clinic="ibu-anak" data-status="done" data-search="an. nafisa azzahra rm-2026-0144 dr. arif rahman unit perinatologi">
+                <td><span class="queue-num tabular">B-006</span></td>
+                <td>
+                  <a href="/stitch_rs_puspa_husada_redesign/rs_puspa_husada_rekam_medis_singkat_pasien/code.html?rm=RM-2026-0144" class="patient-name" style="color:var(--accent);">An. Nafisa Azzahra</a>
+                  <span class="patient-rm tabular">RM-2026-0144</span>
+                </td>
+                <td>
+                  <span class="clinic-name">Unit Perinatologi</span>
+                  <span class="doctor-name">dr. Arif Rahman, Sp.A(K)</span>
+                </td>
+                <td class="tabular">08.30 WIB</td>
+                <td>Pribadi / Umum</td>
+                <td><span class="status-pill status-pill--done">Selesai</span></td>
+                <td><button type="button" class="row-action-btn" disabled>Selesai</button></td>
+              </tr>
+              <tr id="empty-row" class="empty-row" hidden>
+                <td colspan="7">Tidak ada data antrean pasien yang sesuai dengan filter saat ini.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Walk-in Registration Modal -->
+  <dialog id="walkin-dialog" class="walkin-dialog" aria-labelledby="walkin-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="walkin-title" class="modal-title">Daftar Pasien Baru</h2>
+        <button type="button" id="close-walkin-btn" class="modal-close" aria-label="Tutup formulir">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="walkin-form" class="modal-form">
+        <div class="field">
+          <label for="walkin-name">Nama Lengkap Pasien</label>
+          <input type="text" id="walkin-name" placeholder="Contoh: Ibu Kartika Sari" required>
+        </div>
+        <div class="field">
+          <label for="walkin-clinic">Poliklinik Tujuan</label>
+          <select id="walkin-clinic">
+            <option value="ibu-anak|Poli Ibu &amp; Persalinan|dr. Ratna Sari Dewi, Sp.OG|A">Poli Ibu &amp; Persalinan — dr. Ratna Sari Dewi, Sp.OG</option>
+            <option value="ibu-anak|Poli Anak &amp; Imunisasi|dr. Hendra Wijaya, Sp.A|B">Poli Anak &amp; Imunisasi — dr. Hendra Wijaya, Sp.A</option>
+            <option value="penyakit-dalam|Poli Penyakit Dalam|dr. Nadia Kusuma, Sp.PD|C">Poli Penyakit Dalam — dr. Nadia Kusuma, Sp.PD</option>
+            <option value="bedah|Poli Bedah Umum|dr. Budi Santoso, Sp.B|D">Poli Bedah Umum — dr. Budi Santoso, Sp.B</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="walkin-payment">Penjaminan</label>
+          <select id="walkin-payment">
+            <option value="Pribadi / Umum">Pribadi / Umum</option>
+            <option value="BPJS Kesehatan">BPJS Kesehatan</option>
+            <option value="Asuransi Swasta">Asuransi Swasta</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancel-walkin-btn" class="btn-outline">Batal</button>
+          <button type="submit" class="btn-primary">Tambahkan ke Antrean</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var tbody = document.getElementById('queue-tbody');
+      var emptyRow = document.getElementById('empty-row');
+      var searchInput = document.getElementById('queue-search');
+      var statusFilter = document.getElementById('status-filter');
+      var clinicChips = document.querySelectorAll('.chip-btn');
+      var activeClinic = 'all';
+
+      var kpiTotal = document.getElementById('kpi-total');
+      var kpiWaiting = document.getElementById('kpi-waiting');
+      var kpiActive = document.getElementById('kpi-active');
+      var kpiDone = document.getElementById('kpi-done');
+
+      function getDataRows() {
+        return Array.prototype.slice.call(tbody.querySelectorAll('tr[data-status]'));
+      }
+
+      function updateKPIs() {
+        var rows = getDataRows();
+        var waiting = 0, active = 0, done = 0;
+        rows.forEach(function (r) {
+          var st = r.getAttribute('data-status');
+          if (st === 'waiting') waiting++;
+          else if (st === 'active') active++;
+          else if (st === 'done') done++;
+        });
+        kpiTotal.textContent = rows.length;
+        kpiWaiting.textContent = waiting;
+        kpiActive.textContent = active;
+        kpiDone.textContent = done;
+      }
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var st = statusFilter.value;
+        var visible = 0;
+
+        getDataRows().forEach(function (row) {
+          var matchClinic = activeClinic === 'all' || row.getAttribute('data-clinic') === activeClinic;
+          var matchStatus = st === 'all' || row.getAttribute('data-status') === st;
+          var matchQuery = !q || (row.getAttribute('data-search') || '').indexOf(q) !== -1;
+          var show = matchClinic && matchStatus && matchQuery;
+          row.hidden = !show;
+          if (show) visible++;
+        });
+        emptyRow.hidden = visible > 0;
+      }
+
+      clinicChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          clinicChips.forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          activeClinic = chip.getAttribute('data-clinic') || 'all';
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      statusFilter.addEventListener('change', applyFilters);
+
+      tbody.addEventListener('click', function (e) {
+        var btn = e.target.closest('.row-action-btn');
+        if (!btn || btn.disabled) return;
+        var row = btn.closest('tr');
+        var st = row.getAttribute('data-status');
+        var pill = row.querySelector('.status-pill');
+
+        if (st === 'waiting') {
+          row.setAttribute('data-status', 'active');
+          pill.className = 'status-pill status-pill--active';
+          pill.textContent = 'Diperiksa';
+          btn.textContent = 'Tandai Selesai';
+        } else if (st === 'active') {
+          row.setAttribute('data-status', 'done');
+          pill.className = 'status-pill status-pill--done';
+          pill.textContent = 'Selesai';
+          btn.textContent = 'Selesai';
+          btn.disabled = true;
+        }
+        updateKPIs();
+        applyFilters();
+      });
+
+      // Walk-in Modal
+      var dialog = document.getElementById('walkin-dialog');
+      var openBtn = document.getElementById('open-walkin-btn');
+      var closeBtn = document.getElementById('close-walkin-btn');
+      var cancelBtn = document.getElementById('cancel-walkin-btn');
+      var walkinForm = document.getElementById('walkin-form');
+      var walkinCount = 15;
+
+      if (openBtn) openBtn.addEventListener('click', function () { dialog.showModal(); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
+      if (cancelBtn) cancelBtn.addEventListener('click', function () { dialog.close(); });
+      if (dialog) {
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+
+      if (walkinForm) {
+        walkinForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('walkin-name').value.trim();
+          var clinicParts = document.getElementById('walkin-clinic').value.split('|');
+          var payment = document.getElementById('walkin-payment').value;
+          if (!name) return;
+
+          walkinCount++;
+          var rmNum = 'RM-2026-0' + (420 + walkinCount);
+          var queueCode = clinicParts[3] + '-0' + walkinCount;
+          var tr = document.createElement('tr');
+          tr.setAttribute('data-clinic', clinicParts[0]);
+          tr.setAttribute('data-status', 'waiting');
+          tr.setAttribute('data-search', (name + ' ' + rmNum + ' ' + clinicParts[1] + ' ' + clinicParts[2]).toLowerCase());
+          tr.innerHTML =
+            '<td><span class="queue-num tabular">' + queueCode + '</span></td>' +
+            '<td><span class="patient-name"></span><span class="patient-rm tabular">' + rmNum + '</span></td>' +
+            '<td><span class="clinic-name">' + clinicParts[1] + '</span><span class="doctor-name">' + clinicParts[2] + '</span></td>' +
+            '<td class="tabular">10.30 WIB</td>' +
+            '<td>' + payment + '</td>' +
+            '<td><span class="status-pill status-pill--waiting">Menunggu</span></td>' +
+            '<td><button type="button" class="row-action-btn">Panggil Pasien</button></td>';
+          tr.querySelector('.patient-name').textContent = name;
+
+          tbody.insertBefore(tr, tbody.firstChild);
+          walkinForm.reset();
+          dialog.close();
+          updateKPIs();
+          applyFilters();
+        });
+      }
+
+      updateKPIs();
+    })();
+  </script>
+
+
+</body></html>
