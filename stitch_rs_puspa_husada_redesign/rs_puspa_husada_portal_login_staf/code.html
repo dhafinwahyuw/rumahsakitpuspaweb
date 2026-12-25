@@ -182,15 +182,19 @@
 
 <style id="puspa-dock-scroll-style">
   .puspa-dock-shell {
-    contain: layout style;
+    contain: layout style paint;
     content-visibility: auto;
-    --spacing: 1.25rem;
+    --spacing: 1.35rem;
+    --dock-lift: -14px;
+    --dock-scale-min: 0.25;
+    --dock-scale-hover: 1.24;
+    --dock-blur-max: 24px;
     overflow: hidden;
     resize: horizontal;
-    width: min(422px, 100%);
+    width: min(460px, 100%);
     min-width: 280px;
-    max-height: calc(56px + (2 * var(--spacing)));
-    border-radius: 24px;
+    max-height: calc(64px + (2 * var(--spacing)));
+    border-radius: 26px;
   }
 
   .puspa-dock-nav {
@@ -198,14 +202,14 @@
     gap: var(--spacing);
     padding: var(--spacing);
     overflow: auto;
-    background: hsl(0 0% 40% / 0.35);
-    backdrop-filter: blur(8px);
-    border-radius: 24px;
-    clip-path: inset(0 0 0 0 round 24px);
+    background: hsl(0 0% 45% / 0.42);
+    backdrop-filter: blur(12px);
+    border-radius: 26px;
+    clip-path: inset(0 0 0 0 round 26px);
     scroll-snap-type: x mandatory;
-    scrollbar-color: hsl(0 0% 10% / 0.5) transparent;
+    scrollbar-color: hsl(0 0% 15% / 0.55) transparent;
     scrollbar-width: thin;
-    box-shadow: 0 1px hsl(0 0% 100% / 0.45) inset;
+    box-shadow: 0 1px hsl(0 0% 100% / 0.55) inset, 0 18px 36px -16px rgba(15, 23, 42, 0.45);
     align-items: center;
     height: 100%;
     width: 100%;
@@ -214,43 +218,63 @@
   .puspa-dock-item {
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     flex: 1 0 auto;
     scroll-snap-align: center;
-    border-radius: 12px;
-    background: linear-gradient(hsl(0 0% 100% / 0.16), transparent), hsl(215 28% 12%);
+    border-radius: 14px;
+    background: linear-gradient(hsl(0 0% 100% / 0.22), transparent), hsl(215 28% 12%);
     color: #fff;
     text-decoration: none;
-    box-shadow: 0 -1px hsl(0 0% 0% / 0.5) inset, 0 2px 6px hsl(0 0% 0% / 0.35);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, scale;
+    box-shadow: 0 -1px hsl(0 0% 0% / 0.55) inset, 0 6px 14px hsl(0 0% 0% / 0.42);
+    transition:
+      transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.26s ease;
+  }
+
+  .puspa-dock-item:hover {
+    transform: translate3d(0, var(--dock-lift), 0) scale(var(--dock-scale-hover));
+    box-shadow: 0 16px 28px -10px rgba(15, 118, 110, 0.55);
+    z-index: 2;
   }
 
   .puspa-dock-item svg {
-    width: 60%;
-    height: 60%;
+    width: 66%;
+    height: 66%;
     fill: currentColor;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .puspa-dock-item:hover svg {
+    transform: scale(1.12);
   }
 
   :root:has(#puspa-dock-blur:checked) .puspa-dock-item {
-    filter: blur(calc(var(--blur, 0) * 16px));
+    filter: blur(calc(var(--blur, 0.35) * var(--dock-blur-max)));
   }
 
   :root:has(#puspa-dock-parallax:checked) .puspa-dock-item svg {
-    scale: var(--parallax, 1);
+    transform: scale(var(--parallax, 1.18));
   }
 
   @supports (animation-timeline: scroll()) {
     .puspa-dock-item {
-      animation: puspaDockScale linear both;
+      animation: puspaDockPop linear both;
       animation-timeline: view(inline);
-      animation-range: entry 0% entry 120%, exit -40% exit 100%;
+      animation-range: entry 0% entry 140%, exit -45% exit 100%;
     }
-    @keyframes puspaDockScale {
-      0% { scale: 0.55; }
-      50% { scale: 1; }
-      100% { scale: 0.55; }
+    @keyframes puspaDockPop {
+      0%   { scale: var(--dock-scale-min); }
+      50%  { scale: 1.08; }
+      100% { scale: var(--dock-scale-min); }
     }
+  }
+
+  /* Optimasi performa section & kartu di luar layar */
+  .auth-card, .login-card, .form-card, section {
+    content-visibility: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
