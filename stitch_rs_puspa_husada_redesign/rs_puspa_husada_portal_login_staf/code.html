@@ -274,6 +274,20 @@
             </form>
           </div>
 
+          
+          <div id="reset-password-view" hidden>
+            <h2 class="auth-card__title">Kata Sandi Baru</h2>
+            <p class="auth-card__subtitle">Masukkan kata sandi baru untuk akun Anda (minimal 6 karakter).</p>
+            <form id="reset-password-form" class="auth-form">
+              <div class="field">
+                <label for="new-password" class="field__label">Kata sandi baru</label>
+                <input type="password" id="new-password" class="field__input" placeholder="Minimal 6 karakter" minlength="6" required>
+              </div>
+              <p id="reset-error" class="form-error" hidden></p>
+              <button type="submit" class="submit-btn">Simpan Kata Sandi Baru</button>
+            </form>
+          </div>
+
           <div id="session-view" hidden>
             <div class="state-badge" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
@@ -309,6 +323,9 @@
       const loginView = document.getElementById('login-view');
       const forgotView = document.getElementById('forgot-view');
       const sessionView = document.getElementById('session-view');
+      const resetPasswordView = document.getElementById('reset-password-view');
+      const resetPasswordForm = document.getElementById('reset-password-form');
+      const resetError = document.getElementById('reset-error');
 
       const tabLoginBtn = document.getElementById('tab-login-btn');
       const tabSignupBtn = document.getElementById('tab-signup-btn');
@@ -356,6 +373,7 @@
         if (loginView) loginView.hidden = view !== 'login';
         if (forgotView) forgotView.hidden = view !== 'forgot';
         if (sessionView) sessionView.hidden = view !== 'session';
+        if (resetPasswordView) resetPasswordView.hidden = view !== 'reset';
       }
 
       tabLoginBtn?.addEventListener('click', () => setMode('login'));
@@ -435,6 +453,35 @@
           if (sessionEmail) sessionEmail.textContent = session.user.email || '';
           showView('session');
         }
+      });
+
+      supabaseClient.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          showView('reset');
+        }
+      });
+
+      resetPasswordForm?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (resetError) resetError.hidden = true;
+        const newPassword = document.getElementById('new-password')?.value || '';
+        if (newPassword.length < 6) {
+          if (resetError) {
+            resetError.textContent = 'Kata sandi baru minimal 6 karakter.';
+            resetError.hidden = false;
+          }
+          return;
+        }
+        const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+        if (error) {
+          if (resetError) {
+            resetError.textContent = 'Gagal menyimpan: ' + error.message;
+            resetError.hidden = false;
+          }
+          return;
+        }
+        alert('Kata sandi berhasil diubah. Silakan masuk dengan kata sandi baru.');
+        window.location.href = window.location.pathname;
       });
     })();
   </script>
