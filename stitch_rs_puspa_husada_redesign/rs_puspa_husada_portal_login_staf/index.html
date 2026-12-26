@@ -424,7 +424,7 @@
   <script>
     (function () {
       const SUPABASE_URL = 'https://woedttoslrglqpyukgxn.supabase.co';
-      const SUPABASE_ANON_KEY = 'PASTE_ANON_KEY_KAMU';
+      const SUPABASE_ANON_KEY = '';
       const DASHBOARD_URL = '/stitch_rs_puspa_husada_redesign/rs_puspa_husada_dasbor_pendaftaran/';
       const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -641,7 +641,7 @@
 </body>
 </html>
 
- }  foreach ($f in $files) { $raw = [System.IO.File]::ReadAllText($f, [System.Text.Encoding]::UTF8) $raw = [regex]::Replace($raw, "const SUPABASE_ANON_KEY = '[^']*';", "const SUPABASE_ANON_KEY = '$k';") $raw = [regex]::Replace($raw, 'const SUPABASE_PUBLISHABLE_KEY = "[^"]*";', "const SUPABASE_PUBLISHABLE_KEY = `"$k`";") $raw = $raw -replace 'https://YOUR_woedttoslrglqpyukgxn\.supabase\.co', $sbUrl [System.IO.File]::WriteAllText($f, $raw, [System.Text.Encoding]::UTF8) }  git add "$folder\code.html" "$folder\index.html" .\assets\supabase-auth.js git commit -m "fix: inject Supabase anon JWT key into login portal" git push';
+ }  foreach ($f in $files) { $raw = [System.IO.File]::ReadAllText($f, [System.Text.Encoding]::UTF8) $raw = [regex]::Replace($raw, "const SUPABASE_ANON_KEY = '[^']*';", "const SUPABASE_ANON_KEY = '';") $raw = [regex]::Replace($raw, 'const SUPABASE_PUBLISHABLE_KEY = "[^"]*";', "const SUPABASE_PUBLISHABLE_KEY = `"$k`";") $raw = $raw -replace 'https://YOUR_woedttoslrglqpyukgxn\.supabase\.co', $sbUrl [System.IO.File]::WriteAllText($f, $raw, [System.Text.Encoding]::UTF8) }  git add "$folder\code.html" "$folder\index.html" .\assets\supabase-auth.js git commit -m "fix: inject Supabase anon JWT key into login portal" git push';
       const DASHBOARD_URL = '/stitch_rs_puspa_husada_redesign/rs_puspa_husada_dasbor_pendaftaran/';
       const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
