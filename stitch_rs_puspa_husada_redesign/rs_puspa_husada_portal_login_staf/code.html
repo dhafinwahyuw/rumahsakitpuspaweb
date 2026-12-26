@@ -6,7 +6,6 @@
   <title>Masuk Portal Pasien — RS Puspa Husada</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../../../assets/supabase-auth.js" defer></script>
   <style>
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(16px); }
@@ -211,7 +210,7 @@
   <script>
     (function () {
       const SUPABASE_URL = 'https://woedttoslrglqpyukgxn.supabase.co';
-      const SUPABASE_ANON_KEY = '';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndvZWR0dG9zbHJnbHFweXVrZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDY0OTYsImV4cCI6MjExMzUyMjQ5Nn0.qus613Tzu8L11qoephlGzwOCmuNQzteORChRqKctnZ4';
       const DASHBOARD_URL = '/stitch_rs_puspa_husada_redesign/rs_puspa_husada_dasbor_pendaftaran/';
       const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -540,4 +539,3 @@ foreach ($rel in @(
 </script>
 </body>
 </html>
-
