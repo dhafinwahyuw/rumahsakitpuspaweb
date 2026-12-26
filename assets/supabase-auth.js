@@ -1,5 +1,5 @@
 ﻿(function () {
-  const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+  const SUPABASE_URL = "https://YOUR_woedttoslrglqpyukgxn.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
 
   function loadSupabaseSdk() {
