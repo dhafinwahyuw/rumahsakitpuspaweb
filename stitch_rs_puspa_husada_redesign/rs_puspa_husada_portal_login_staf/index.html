@@ -6,7 +6,7 @@
   <title>Masuk Portal Pasien — RS Puspa Husada</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/assets/supabase-auth.js" defer></script>
+  <script src="../../../assets/supabase-auth.js" defer></script>
   <style>
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(16px); }
@@ -402,6 +402,21 @@
       }
     );
   }
+})();
+</script>
+<script id="puspa-demo-fallback">
+(function () {
+  const form = document.getElementById('auth-form') || document.querySelector('form');
+  if (!form) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Masuk Mode Demo (Tanpa Server)';
+  btn.className = 'mt-3 w-full rounded-xl border border-slate-300 bg-slate-100 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-200';
+  btn.onclick = function () {
+    const target = '../rs_puspa_husada_dashboard_utama/code.html';
+    window.location.href = target;
+  };
+  form.appendChild(btn);
 })();
 </script>
 </body>
