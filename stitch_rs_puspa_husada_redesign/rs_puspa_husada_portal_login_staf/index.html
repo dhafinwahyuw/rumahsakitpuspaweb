@@ -46,6 +46,28 @@
     }
     .gsap-reveal { will-change: transform, opacity; }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="puspa-human-fonts">
+    :root {
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
+    }
+    html, body, input, button, select, textarea, label, p, a, span, div {
+      font-family: var(--font-sans) !important;
+      letter-spacing: -0.01em;
+    }
+    h1, h2, .font-display {
+      font-family: var(--font-display) !important;
+      letter-spacing: -0.02em;
+    }
+    .hero-hd-img {
+      image-rendering: auto;
+      filter: contrast(1.09) saturate(1.1) brightness(1.02) !important;
+      transform: translateZ(0);
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
   <main class="grid min-h-screen lg:grid-cols-2">
