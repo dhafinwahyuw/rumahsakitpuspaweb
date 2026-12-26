@@ -1,4 +1,4 @@
-</span>
+﻿</span>
             </div>
 
             <p class="auth-card__note">Pasien baru: klik Daftar Akun untuk membuat akun. Sudah punya akun: klik Masuk untuk booking janji temu dan melihat jadwal.</p>
@@ -53,14 +53,14 @@
     </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@sistem rumah sakit/sistem rumah sakit-js@2"></script>
-  <script src="/assets/sistem rumah sakit-auth.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/supabase-auth.js" defer></script>
   <script>
     (function () {
-      const sistem rumah sakit_URL = 'https://woedttoslrglqpyukgxn.sistem rumah sakit.co';
-      const sistem rumah sakit_ANON_KEY = 'sb_publishable_KIKAkAUqpxwqhoCgLBo_Sw_y87I4ofu';
+      const SUPABASE_URL = 'https://woedttoslrglqpyukgxn.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_KIKAkAUqpxwqhoCgLBo_Sw_y87I4ofu';
       const DASHBOARD_URL = '/stitch_rs_puspa_husada_redesign/rs_puspa_husada_dasbor_pendaftaran_pasien/';
-      const sistem rumah sakitClient = window.sistem rumah sakit.createClient(sistem rumah sakit_URL, sistem rumah sakit_ANON_KEY);
+      const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
       let mode = 'login';
       const loginView = document.getElementById('login-view');
@@ -136,7 +136,7 @@
         e.preventDefault();
         const resetEmail = document.getElementById('reset-email')?.value.trim();
         if (!resetEmail) return;
-        const { error } = await sistem rumah sakitClient.auth.resetPasswordForEmail(resetEmail, { redirectTo: window.location.href });
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(resetEmail, { redirectTo: window.location.href });
         alert(error ? 'Gagal kirim reset: ' + error.message : 'Tautan reset sudah dikirim ke email.');
         showView('login');
       });
@@ -161,7 +161,7 @@
             return;
           }
           if (authSubmitBtn) authSubmitBtn.disabled = true;
-          const { data, error } = await sistem rumah sakitClient.auth.signUp({
+          const { data, error } = await supabaseClient.auth.signUp({
             email, password,
             options: { emailRedirectTo: `${window.location.origin}/`, data: { full_name: fullName } },
           });
@@ -176,7 +176,7 @@
         }
 
         if (authSubmitBtn) authSubmitBtn.disabled = true;
-        const { data, error } = await sistem rumah sakitClient.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (authSubmitBtn) authSubmitBtn.disabled = false;
         if (error) {
           if (loginError) { loginError.textContent = 'Login gagal: ' + error.message; loginError.hidden = false; }
@@ -187,18 +187,18 @@
       });
 
       logoutBtn?.addEventListener('click', async function () {
-        await sistem rumah sakitClient.auth.signOut();
+        await supabaseClient.auth.signOut();
         showView('login');
       });
 
-      sistem rumah sakitClient.auth.getSession().then(({ data: { session } }) => {
+      supabaseClient.auth.getSession().then(({ data: { session } }) => {
         if (session?.user) {
           if (sessionEmail) sessionEmail.textContent = session.user.email || '';
           showView('session');
         }
       });
 
-      sistem rumah sakitClient.auth.onAuthStateChange((event) => {
+      supabaseClient.auth.onAuthStateChange((event) => {
         if (event === 'PASSWORD_RECOVERY') {
           showView('reset');
         }
@@ -215,7 +215,7 @@
           }
           return;
         }
-        const { error } = await sistem rumah sakitClient.auth.updateUser({ password: newPassword });
+        const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
         if (error) {
           if (resetError) {
             resetError.textContent = 'Gagal menyimpan: ' + error.message;
