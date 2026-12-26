@@ -428,7 +428,31 @@
 </body>
 </html>
 
-      const SUPABASE_ANON_KEY = 'PASTE_JWT_ANON_KEY_EYJ_KAMU';
+      const SUPABASE_ANON_KEY = '$key = (Get-Clipboard -Raw).Trim()
+if ([string]::IsNullOrWhiteSpace($key)) { throw "Clipboard kosong. Copy anon key dulu." }
+
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+foreach ($rel in @(
+  'stitch_rs_puspa_husada_redesign\rs_puspa_husada_portal_login_staf\code.html',
+  'stitch_rs_puspa_husada_redesign\rs_puspa_husada_portal_login_staf\index.html'
+)) {
+  $p = Join-Path $PWD $rel
+  $raw = [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)
+  $raw = $raw.Replace('PASTE_JWT_ANON_KEY_EYJ_KAMU', $key).Replace('$key = (Get-Clipboard -Raw).Trim()
+if ([string]::IsNullOrWhiteSpace($key)) { throw "Clipboard kosong. Copy anon key dulu." }
+
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+foreach ($rel in @(
+  'stitch_rs_puspa_husada_redesign\rs_puspa_husada_portal_login_staf\code.html',
+  'stitch_rs_puspa_husada_redesign\rs_puspa_husada_portal_login_staf\index.html'
+)) {
+  $p = Join-Path $PWD $rel
+  $raw = [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)
+  $raw = $raw.Replace('PASTE_JWT_ANON_KEY_EYJ_KAMU', $key).Replace('ISI_JWT_ANON_KEY_KAMU', $key)
+  [System.IO.File]::WriteAllText($p, $raw, $utf8NoBom)
+}', $key)
+  [System.IO.File]::WriteAllText($p, $raw, $utf8NoBom)
+}';
       const DASHBOARD_URL = '/stitch_rs_puspa_husada_redesign/rs_puspa_husada_dasbor_pendaftaran/';
       const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     })();
