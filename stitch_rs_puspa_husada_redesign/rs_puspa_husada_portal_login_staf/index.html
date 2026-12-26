@@ -23,9 +23,6 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <style id="puspa-motion-hd">
     .hero-frame { position: relative; overflow: hidden; border-radius: 1rem; }
     .hero-frame::after {
@@ -67,11 +64,10 @@
       transform: translateZ(0);
     }
   </style>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>+</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2214%22 font-size=%2214%22>+</text></svg>">
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
   <main class="grid min-h-screen lg:grid-cols-2">
-    <!-- Panel kiri: foto gedung & informasi pasien -->
     <section class="relative flex flex-col justify-between overflow-hidden bg-slate-900 p-8 text-white lg:p-12">
       <div class="relative z-10 anim-card">
         <p class="text-xs font-semibold uppercase tracking-widest text-emerald-300">RS Puspa Husada</p>
@@ -80,7 +76,7 @@
 
       <div class="relative z-10 my-8 overflow-hidden rounded-2xl border border-white/15 bg-slate-800/70 shadow-2xl anim-card anim-delay-1">
         <div class="aspect-[16/10] overflow-hidden">
-          <img src="PUSPANEWFOTO1.jpg" alt="RS Puspa Husada" class="hero-hd-img gsap-reveal h-full w-full object-cover" /><div class="mt-2 text-2xl font-semibold">Layanan Pasien Terpadu</div><p class="mt-2 text-sm text-slate-300">Jadwal dokter, pendaftaran poli, dan antrean real-time tanpa antre di loket.</p></div>
+          <img src="PUSPANEWFOTO1.jpg" alt="RS Puspa Husada" class="hero-hd-img gsap-reveal h-full w-full object-cover" />
         </div>
         <div class="p-5">
           <h2 class="text-xl font-semibold">Kelola janji temu lebih mudah dari rumah.</h2>
@@ -99,7 +95,6 @@
       </div>
     </section>
 
-    <!-- Panel kanan: form masuk / daftar / lupa kata sandi -->
     <section class="flex flex-col justify-center px-6 py-10 sm:px-12">
       <div class="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm anim-card anim-delay-1">
         <div class="mb-6 flex items-center justify-between">
@@ -343,199 +338,37 @@
       });
     })();
   </script>
-<script id="puspa-lenis-gsap">
-(function () {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heroImg = document.querySelector('img[src*="rs-puspa-husada"]');
-  if (heroImg) {
-    heroImg.classList.add('hero-hd-img');
-    if (heroImg.parentElement) heroImg.parentElement.classList.add('hero-frame');
-  }
-
-  const targets = document.querySelectorAll('main section, main .rounded-2xl, form > div, #submit-btn');
-  targets.forEach((el) => el.classList.add('gsap-reveal'));
-
-  if (prefersReduced || !window.gsap) return;
-
-  if (window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-  }
-
-  if (window.Lenis) {
-    const lenis = new Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      touchMultiplier: 1.2
-    });
-    if (window.ScrollTrigger) {
-      lenis.on('scroll', ScrollTrigger.update);
-    }
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  gsap.from('.gsap-reveal', {
-    y: 22,
-    opacity: 0,
-    duration: 0.75,
-    stagger: 0.06,
-    ease: 'power3.out',
-    clearProps: 'transform'
-  });
-
-  if (heroImg) {
-    gsap.fromTo(
-      heroImg,
-      { scale: 1.08 },
-      {
-        scale: 1,
-        duration: 1.25,
-        ease: 'power2.out',
-        scrollTrigger: window.ScrollTrigger ? {
-          trigger: heroImg,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.6
-        } : undefined
+  <script id="puspa-lenis-gsap">
+    (function () {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const heroImg = document.querySelector('img[src*="PUSPANEWFOTO1"]');
+      if (heroImg) {
+        heroImg.classList.add('hero-hd-img');
+        if (heroImg.parentElement) heroImg.parentElement.classList.add('hero-frame');
       }
-    );
-  }
-})();
-</script>
-<script id="puspa-demo-fallback">
-(function () {
-  var target = '../rs_puspa_husada_beranda/index.html';
-  function goDemo(e) {
-    if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
-    window.location.href = target;
-  }
-  // demo only via button click
-  var host = document.querySelector('form') || document.body;
-  if (host && !document.getElementById('puspa-demo-btn')) {
-    var btn = document.createElement('button');
-    btn.id = 'puspa-demo-btn';
-    btn.type = 'button';
-    btn.textContent = 'Masuk Mode Demo (Tanpa Server)';
-    btn.style.cssText = 'margin-top:12px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-weight:600;cursor:pointer;';
-    btn.addEventListener('click', goDemo);
-    host.appendChild(btn);
-  }
-})();
-</script>
-</body>
-</html>
 
-      const SUPABASE_ANON_KEY = '$key = (Get-Clipboard -Raw).Trim()
-if ([string]::IsNullOrWhiteSpace($key)) { throw "Clipboard kosong. Copy anon key dulu." }
+      const targets = document.querySelectorAll('main section, main .rounded-2xl, form > div, #submit-btn');
+      targets.forEach((el) => el.classList.add('gsap-reveal'));
 
-$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-foreach ($rel in @(
-  'stitch_rs_puspa_husada_redesign\rs_puspa_husada_portal_login_staf\code.html',
-  'stitch_rs_puspa_husada_redesign\rs_puspa_husada_portal_login_staf\index.html'
-)) {
-  $p = Join-Path $PWD $rel
-  $raw = [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)
-  $raw = $raw.Replace('PASTE_JWT_ANON_KEY_EYJ_KAMU', $key).Replace('$key = (Get-Clipboard -Raw).Trim()
-if ([string]::IsNullOrWhiteSpace($key)) { throw "Clipboard kosong. Copy anon key dulu." }
+      if (prefersReduced || !window.gsap) return;
+      if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
-$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-foreach ($rel in @(
-  'stitch_rs_puspa_husada_redesign\rs_puspa_husada_portal_login_staf\code.html',
-  'stitch_rs_puspa_husada_redesign\rs_puspa_husada_portal_login_staf\index.html'
-)) {
-  $p = Join-Path $PWD $rel
-  $raw = [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)
-  $raw = $raw.Replace('PASTE_JWT_ANON_KEY_EYJ_KAMU', $key).Replace('ISI_JWT_ANON_KEY_KAMU', $key)
-  [System.IO.File]::WriteAllText($p, $raw, $utf8NoBom)
-}', $key)
-  [System.IO.File]::WriteAllText($p, $raw, $utf8NoBom)
-}';
-      const DASHBOARD_URL = '/stitch_rs_puspa_husada_redesign/rs_puspa_husada_dasbor_pendaftaran/';
-      const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (window.Lenis) {
+        const lenis = new Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.2 });
+        if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      gsap.from('.gsap-reveal', {
+        y: 22,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.06,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
     })();
   </script>
-<script id="puspa-lenis-gsap">
-(function () {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heroImg = document.querySelector('img[src*="rs-puspa-husada"]');
-  if (heroImg) {
-    heroImg.classList.add('hero-hd-img');
-    if (heroImg.parentElement) heroImg.parentElement.classList.add('hero-frame');
-  }
-
-  const targets = document.querySelectorAll('main section, main .rounded-2xl, form > div, #submit-btn');
-  targets.forEach((el) => el.classList.add('gsap-reveal'));
-
-  if (prefersReduced || !window.gsap) return;
-
-  if (window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-  }
-
-  if (window.Lenis) {
-    const lenis = new Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      touchMultiplier: 1.2
-    });
-    if (window.ScrollTrigger) {
-      lenis.on('scroll', ScrollTrigger.update);
-    }
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  gsap.from('.gsap-reveal', {
-    y: 22,
-    opacity: 0,
-    duration: 0.75,
-    stagger: 0.06,
-    ease: 'power3.out',
-    clearProps: 'transform'
-  });
-
-  if (heroImg) {
-    gsap.fromTo(
-      heroImg,
-      { scale: 1.08 },
-      {
-        scale: 1,
-        duration: 1.25,
-        ease: 'power2.out',
-        scrollTrigger: window.ScrollTrigger ? {
-          trigger: heroImg,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.6
-        } : undefined
-      }
-    );
-  }
-})();
-</script>
-<script id="puspa-demo-fallback">
-(function () {
-  var target = '../rs_puspa_husada_beranda/index.html';
-  function goDemo(e) {
-    if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
-    window.location.href = target;
-  }
-  // demo only via button click
-  var host = document.querySelector('form') || document.body;
-  if (host && !document.getElementById('puspa-demo-btn')) {
-    var btn = document.createElement('button');
-    btn.id = 'puspa-demo-btn';
-    btn.type = 'button';
-    btn.textContent = 'Masuk Mode Demo (Tanpa Server)';
-    btn.style.cssText = 'margin-top:12px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-weight:600;cursor:pointer;';
-    btn.addEventListener('click', goDemo);
-    host.appendChild(btn);
-  }
-})();
-</script>
 </body>
 </html>
