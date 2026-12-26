@@ -21,6 +21,31 @@
     .anim-delay-1 { animation-delay: 0.08s; }
     .anim-delay-2 { animation-delay: 0.16s; }
   </style>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <style id="puspa-motion-hd">
+    .hero-frame { position: relative; overflow: hidden; border-radius: 1rem; }
+    .hero-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.04) 0%, rgba(15, 23, 42, 0.36) 100%);
+      pointer-events: none;
+    }
+    .hero-hd-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) saturate(1.08);
+      transform-origin: center;
+      will-change: transform;
+    }
+    .gsap-reveal { will-change: transform, opacity; }
+  </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
   <main class="grid min-h-screen lg:grid-cols-2">
@@ -300,5 +325,66 @@
       });
     })();
   </script>
+<script id="puspa-lenis-gsap">
+(function () {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroImg = document.querySelector('img[src*="rs-puspa-husada"]');
+  if (heroImg) {
+    heroImg.classList.add('hero-hd-img');
+    if (heroImg.parentElement) heroImg.parentElement.classList.add('hero-frame');
+  }
+
+  const targets = document.querySelectorAll('main section, main .rounded-2xl, form > div, #submit-btn');
+  targets.forEach((el) => el.classList.add('gsap-reveal'));
+
+  if (prefersReduced || !window.gsap) return;
+
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  if (window.Lenis) {
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      touchMultiplier: 1.2
+    });
+    if (window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+    }
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  gsap.from('.gsap-reveal', {
+    y: 22,
+    opacity: 0,
+    duration: 0.75,
+    stagger: 0.06,
+    ease: 'power3.out',
+    clearProps: 'transform'
+  });
+
+  if (heroImg) {
+    gsap.fromTo(
+      heroImg,
+      { scale: 1.08 },
+      {
+        scale: 1,
+        duration: 1.25,
+        ease: 'power2.out',
+        scrollTrigger: window.ScrollTrigger ? {
+          trigger: heroImg,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.6
+        } : undefined
+      }
+    );
+  }
+})();
+</script>
 </body>
 </html>
