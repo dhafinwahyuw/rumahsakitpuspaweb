@@ -1,6 +1,6 @@
 ﻿(function () {
-  const SUPABASE_URL = "https://woedttoslrglqpyukgxn.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KIKAkAUqpxwqhoCgLBo_Sw_y87I4ofu";
+  const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
 
   function loadSupabaseSdk() {
     return new Promise((resolve, reject) => {
